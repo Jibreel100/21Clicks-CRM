@@ -512,6 +512,7 @@ body.gated #shell,body.gated #modalRoot{visibility:hidden}
 #cloudbar .cwho{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
 #cloudbar .cwho span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 #side.min #cloudbar{display:none}
+.gotp{font-size:22px;letter-spacing:.3em;text-align:center}
 .gpick{display:flex;gap:12px;margin:6px 0 2px}.gp{flex:1;display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 10px;border:1px solid var(--line2);border-radius:14px;background:var(--card2);color:var(--ink-strong);font-size:16px;font-weight:600;cursor:pointer}.gp:hover,.gp:focus-visible{border-color:var(--accent);background:var(--card)}.gp .av{width:44px;height:44px;font-size:18px}
 #cloudbar .cbt{display:flex;gap:6px;flex:none}
 </style>
@@ -2119,37 +2120,50 @@ function cloudChip(){
 window.addEventListener("beforeunload",e=>{if(CL.on&&(CL.dirty||CL.state==="err")){e.preventDefault();e.returnValue=""}});
 /* ---- login screen ---- */
 function gateHtml(){
-  const up=G.mode==="up",claim=G.mode==="claim",load=G.mode==="load",pick=G.mode==="who";
+  const m=G.mode,up=m==="up",claim=m==="claim",load=m==="load",pick=m==="who",otp=m==="in",code=m==="code",pw=m==="pw";
   const wm=`<div class="lg" role="img" aria-label="21clicks CRM"><div class="wmw"><span class="wm"><b>21</b><i>CLICKS</i></span><em class="wcrm">CRM</em></div><small class="wtag">IT STARTS WITH ONE</small></div>`;
   if(load)return`<div class="gcard">${wm}<p class="gload" role="status">${esc(G.msg||"Loading…")}</p></div>`;
   if(pick)return`<div class="gcard">${wm}<h1>Who's using the CRM?</h1><p class="gsub">Pick your name. Your calls and numbers are saved under it.</p><div class="gpick">${["Jibreel","Ash"].map(n=>`<button type="button" class="gp" data-act="who" data-v="${n}"><span class="av ${n==="Jibreel"?"c0":"c1"}">${n[0]}</span>${n}</button>`).join("")}</div><p class="gsw">${CL.on?`<button type="button" class="back" data-act="gcancel">Cancel</button>`:`Signed in as ${esc(CL.email)} · <button type="button" class="back" data-act="signout">Sign out</button>`}</p></div>`;
-  const who=`<label class="lab" for="g-code">Invite code</label><input class="fi" id="g-code" name="code" autocomplete="off" required placeholder="xxxx-xxxx-xxxx-xxxx">`;
-  return`<div class="gcard">${wm}<h1>${claim?"Enter the invite code":up?"Create the team login":"Sign in"}</h1>
-  <p class="gsub">${claim?"You're signed in, but this login isn't approved for the team yet.":up?"Create the one shared team login. You need the invite code.":"One login for the whole team. You pick Jibreel or Ash next."}</p>
-  <form id="gform" novalidate>${claim?"":`<label class="lab" for="g-mail">Email</label><input class="fi" id="g-mail" name="email" type="email" autocomplete="email" required><label class="lab" for="g-pw">Password</label><input class="fi" id="g-pw" name="password" type="password" autocomplete="${up?"new-password":"current-password"}" minlength="8" required>`}${up||claim?who:""}
-  <div class="gmsg ${G.ok?"ok":""}" role="alert">${esc(G.msg||"")}</div>
-  <button class="btn pri gbtn" type="submit" ${G.busy?"disabled":""}>${G.busy?"One moment…":claim?"Continue":up?"Create login":"Sign in"}</button></form>
-  <p class="gsw">${claim?`<button type="button" class="back" data-act="signout">Use a different account</button>`:up?`Already created it? <button type="button" class="back" data-act="gmode" data-v="in">Sign in</button>`:`First time? <button type="button" class="back" data-act="gmode" data-v="up">Create the team login</button>`}</p></div>`;
+  const title=claim?"Enter the invite code":up?"Create the team login":code?"Enter your code":"Sign in";
+  const sub=claim?"You're signed in, but this login isn't approved for the team yet.":up?"Create the one shared team login. You need the invite code.":code?`We emailed a code to ${esc(G.email||"")}. It can take a minute to arrive.`:otp?"We'll email you a code. One login for the whole team, then you pick Jibreel or Ash.":"One login for the whole team. You pick Jibreel or Ash next.";
+  let fields="";
+  if(otp)fields=`<label class="lab" for="g-mail">Email</label><input class="fi" id="g-mail" name="email" type="email" autocomplete="email" required value="${esc(G.email||"hello@21clicks.io")}">`;
+  else if(code)fields=`<label class="lab" for="g-otp">Code from the email</label><input class="fi gotp" id="g-otp" name="token" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required placeholder="123456">`;
+  else if(pw||up)fields=`<label class="lab" for="g-mail">Email</label><input class="fi" id="g-mail" name="email" type="email" autocomplete="email" required><label class="lab" for="g-pw">Password</label><input class="fi" id="g-pw" name="password" type="password" autocomplete="${up?"new-password":"current-password"}" minlength="8" required>`;
+  if(up||claim)fields+=`<label class="lab" for="g-code">Invite code</label><input class="fi" id="g-code" name="code" autocomplete="off" required placeholder="xxxx-xxxx-xxxx-xxxx">`;
+  const btn=claim?"Continue":up?"Create login":code?"Sign in":otp?"Email me a code":"Sign in";
+  const foot=claim?`<button type="button" class="back" data-act="signout">Use a different account</button>`
+   :code?`<button type="button" class="back" data-act="gmode" data-v="in">Send a new code</button>`
+   :up?`Already created it? <button type="button" class="back" data-act="gmode" data-v="pw">Sign in</button>`
+   :otp?`<button type="button" class="back" data-act="gmode" data-v="pw">Use a password instead</button>`
+   :`<button type="button" class="back" data-act="gmode" data-v="in">Email me a code instead</button> · <button type="button" class="back" data-act="gmode" data-v="up">Create a password login</button>`;
+  return`<div class="gcard">${wm}<h1>${title}</h1><p class="gsub">${sub}</p>
+  <form id="gform" novalidate>${fields}<div class="gmsg ${G.ok?"ok":""}" role="alert">${esc(G.msg||"")}</div>
+  <button class="btn pri gbtn" type="submit" ${G.busy?"disabled":""}>${G.busy?"One moment…":btn}</button></form><p class="gsw">${foot}</p></div>`;
 }
 function showGate(mode,msg,ok){G.mode=mode||G.mode;G.msg=msg||"";G.ok=!!ok;G.busy=false;const g=$("#gate");g.hidden=false;document.body.classList.add("gated");g.innerHTML=gateHtml();const f=g.querySelector("input:not([type=radio])");if(f&&mode!=="load")f.focus()}
 function setGate(msg){if(G.mode==="load"&&!$("#gate").hidden){const p=$("#gate .gload");if(p)p.textContent=msg;return}showGate("load",msg)}
 function hideGate(){const g=$("#gate");g.hidden=true;g.innerHTML="";document.body.classList.remove("gated")}
-const nice=e=>{const m=(e&&e.message)||String(e||"");if(/invalid login/i.test(m))return"That email and password don't match.";if(/already registered|already exists/i.test(m))return"That email already has a login. Sign in instead.";if(/invite code/i.test(m))return"That invite code isn't right.";if(/password/i.test(m)&&/6|8|short|weak/i.test(m))return"Use a password with at least 8 characters.";if(/fetch|network|failed/i.test(m))return"Can't reach the server. Check your connection and try again.";if(/not confirmed/i.test(m))return"Confirm your email first. Open the link we sent you, then sign in.";if(/rate|too many/i.test(m))return"Too many tries. Wait a minute and try again.";return m||"Something went wrong."};
+const nice=e=>{const m=(e&&e.message)||String(e||"");if(/invalid login/i.test(m))return"That email and password don't match.";if(/already registered|already exists/i.test(m))return"That email already has a login. Sign in instead.";if(/invite code/i.test(m))return"That invite code isn't right.";if(/password/i.test(m)&&/6|8|short|weak/i.test(m))return"Use a password with at least 8 characters.";if(/fetch|network|failed/i.test(m))return"Can't reach the server. Check your connection and try again.";if(/not authorized/i.test(m))return"This email can't receive sign-in codes yet. Use a password login instead.";if(/expired|otp|token/i.test(m))return"That code isn't right or has expired. Ask for a new one.";if(/after \d+ seconds|rate limit/i.test(m))return"Too many codes requested. Wait a minute and try again.";if(/not confirmed/i.test(m))return"Confirm your email first. Open the link we sent you, then sign in.";if(/rate|too many/i.test(m))return"Too many tries. Wait a minute and try again.";return m||"Something went wrong."};
 async function gateSubmit(f){
   if(G.busy)return;
   const d=Object.fromEntries(new FormData(f).entries());
-  const mail=String(d.email||"").trim(),pw=String(d.password||"");
-  if(G.mode!=="claim"){if(!/^\S+@\S+\.\S+$/.test(mail)){showGate(null,"Enter your email address.");return}if(pw.length<8){showGate(null,"Use a password with at least 8 characters.");return}}
-  if(G.mode!=="in"&&!String(d.code||"").trim()){showGate(null,"Enter the invite code.");return}
+  const mail=String(d.email||"").trim(),pw=String(d.password||""),m=G.mode;
+  if(m!=="claim"&&m!=="code"&&!/^\S+@\S+\.\S+$/.test(mail)){showGate(null,"Enter your email address.");return}
+  if((m==="pw"||m==="up")&&pw.length<8){showGate(null,"Use a password with at least 8 characters.");return}
+  if((m==="up"||m==="claim")&&!String(d.code||"").trim()){showGate(null,"Enter the invite code.");return}
+  if(m==="code"&&!/^\d{4,10}$/.test(String(d.token||"").trim())){showGate(null,"Enter the numbers from the email.");return}
   G.busy=true;f.querySelector(".gbtn").disabled=true;f.querySelector(".gbtn").textContent="One moment…";
   try{
-    if(G.mode==="in"){const {data,error}=await CL.sb.auth.signInWithPassword({email:mail,password:pw});if(error)throw error;await cloudStart(data.user)}
-    else if(G.mode==="up"){
+    if(m==="in"){G.email=mail;const {error}=await CL.sb.auth.signInWithOtp({email:mail,options:{shouldCreateUser:true}});if(error)throw error;showGate("code","Code sent. Check your inbox and spam folder.",true)}
+    else if(m==="code"){const {data,error}=await CL.sb.auth.verifyOtp({email:G.email,token:String(d.token).trim(),type:"email"});if(error)throw error;await cloudStart(data.user)}
+    else if(m==="pw"){const {data,error}=await CL.sb.auth.signInWithPassword({email:mail,password:pw});if(error)throw error;await cloudStart(data.user)}
+    else if(m==="up"){
       const claim={code:String(d.code).trim()};
       const {data,error}=await CL.sb.auth.signUp({email:mail,password:pw});if(error)throw error;
       if(data.session){await cloudStart(data.session.user,claim)}
       else{const r=await CL.sb.auth.signInWithPassword({email:mail,password:pw});
-        if(r.error){try{localStorage.setItem("c21claim",JSON.stringify(claim))}catch(x){}showGate("in","We've emailed you a confirmation link. Open it, then sign in here.",true)}
+        if(r.error){try{localStorage.setItem("c21claim",JSON.stringify(claim))}catch(x){}showGate("pw","We've emailed you a confirmation link. Open it, then sign in here.",true)}
         else await cloudStart(r.data.user,claim)}
     }else{const {data}=await CL.sb.auth.getUser();await cloudStart(data.user,{code:String(d.code).trim()})}
   }catch(e){showGate(null,nice(e))}
@@ -2160,8 +2174,8 @@ async function cloudStart(user,claim){
   if(error){showGate("in",nice(error));return}
   if(!m){
     let c=claim;if(!c){try{c=JSON.parse(localStorage.getItem("c21claim")||"null")}catch(x){}}
-    if(!c){showGate("claim");return}
-    const r=await CL.sb.rpc("crm_claim",{p_code:c.code});
+    const r=await CL.sb.rpc("crm_claim",{p_code:c?c.code:null});
+    if(!c&&r.error){showGate("claim");return}
     if(r.error){try{localStorage.removeItem("c21claim")}catch(x){}showGate("claim",nice(r.error));return}
     try{localStorage.removeItem("c21claim")}catch(x){}
   }
