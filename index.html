@@ -493,6 +493,18 @@ div.lp-err{background:var(--rd-bg);border:1px solid var(--rd-c);color:var(--rd-f
 .thinfo{color:var(--muted);font-size:13px}
 .tgl{display:flex;gap:10px;align-items:flex-start;margin-top:14px}.tgl input{width:18px;height:18px;accent-color:var(--accent);margin-top:2px}
 
+
+/* ---- outcome pills + outcomes page ---- */
+.oc{display:inline-block;padding:5px 13px;border-radius:999px;font-weight:600;font-size:12.5px;line-height:1.25;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
+.oc.nc{background:#fff;color:#0F1722}.oc.na{background:#F5B83D;color:#2B1B00}.oc.vm{background:#8F98AC;color:#0B1220}.oc.bad{background:#5B6472;color:#fff}
+.oc.neg{background:#E5484D;color:#fff}.oc.neg2{background:#F4948F;color:#2B0A0A}.oc.may{background:#4C8DF6;color:#fff}.oc.pos{background:#2FBF71;color:#04210F}.oc.oth{background:#2A3B52;color:var(--ink)}
+.octiles{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}
+.octile{display:inline-flex;align-items:center;gap:8px;padding:5px 6px 5px 5px;border:1px solid var(--line);border-radius:999px;background:var(--card2);color:var(--ink);cursor:pointer;font:inherit}
+.octile b{font-size:13px;color:var(--ink2);padding-right:6px}
+.octile:hover{border-color:var(--line2)}.octile[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset;background:var(--card)}
+.octile.all{padding:5px 12px;font-weight:600}
+.ocf{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}
+.ocf .sel{min-width:130px;max-width:220px}
 /* ---- sign-in + shared status ---- */
 body.gated #shell,body.gated #modalRoot{visibility:hidden}
 #gate{position:fixed;inset:0;z-index:300;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}
@@ -612,6 +624,7 @@ const tshort=t=>new Date(t).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2
 function ago(t){const m=Math.round((Date.now()-t)/6e4);if(m<1)return"just now";if(m<60)return m+"m ago";const h=Math.round(m/60);if(h<24)return h+"h ago";if(h<48)return"Yesterday";return dshort(t)}
 function dueTxt(t){const s=new Date();s.setHours(0,0,0,0);const d=Math.floor((t-s)/DAY);if(d<0)return"Overdue · "+dshort(t);if(d===0)return"Today "+tshort(t);if(d===1)return"Tomorrow";return dshort(t)}
 const IC={
+ outcomes:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>',
  overview:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
  templates:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6M7 15h4"/>',
@@ -643,7 +656,7 @@ const IC={
  rev:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>',phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/>'
 };
 const ic=(n,s)=>`<svg class="i" viewBox="0 0 24 24" ${s?`style="width:${s}px;height:${s}px"`:""} aria-hidden="true">${IC[n]}</svg>`;
-const NAV=[["overview","Overview"],["leads","Leads"],["pipeline","Sales Pipeline"],["clients","Clients"],["websites","Website Projects"],["marketing","Marketing"],["templates","Templates"],["finance","Finance"],["tasks","Tasks"],["team","Team"],["assistants","Assistants"],["settings","Settings"]];
+const NAV=[["overview","Overview"],["leads","Leads"],["outcomes","Outcomes"],["pipeline","Sales Pipeline"],["clients","Clients"],["websites","Website Projects"],["marketing","Marketing"],["templates","Templates"],["finance","Finance"],["tasks","Tasks"],["team","Team"],["assistants","Assistants"],["settings","Settings"]];
 const STAGES=["New Leads","Contacted","Presentation Booked","Proposal Sent"];
 const NGRP={overview:"Main",websites:"Work",team:"Manage"};
 let SIDEMIN=false;try{SIDEMIN=localStorage.getItem("c21side")==="1"}catch(x){}
@@ -878,12 +891,12 @@ PAGES.leads=function(){
   if(!ui.f)ui.f=mkF();
   const L0=S.leads.filter(l=>!l.won&&own(l)&&(ui.pf==="All"||leadPot(l)===ui.pf.toLowerCase())&&(ui.batch==="All"||l.source===ui.batch)&&(!ui.q||[l.name,l.phone,l.phone2,l.postcode,l.address,l.first].some(f=>(f||"").toLowerCase().includes(ui.q.toLowerCase()))));
   const by=callsByLead(),L=filterLeads(L0,ui.f,by),chips=filterChips(ui.f),ncs=noteCounts();
-  const cols="minmax(150px,1.3fr) 222px minmax(90px,.8fr) minmax(92px,.8fr) 90px 82px 108px 72px 112px";
+  const cols="minmax(150px,1.3fr) 222px minmax(90px,.8fr) minmax(92px,.8fr) 90px 82px 168px 72px 112px";
   const SORTS={new:(a,b)=>b.created-a.created,rating:(a,b)=>(b.rating||0)-(a.rating||0),reviews:(a,b)=>(b.reviews||0)-(a.reviews||0),lowrev:(a,b)=>(a.reviews==null)-(b.reviews==null)||(a.reviews||0)-(b.reviews||0)};
   const table=L.length?`<div class="hs"><div class="dt wide"><div class="r h" style="--cols:${cols}"><span>Business</span><span>Telephone</span><span>Industry / niche</span><span>Location</span><span>Call history</span><span>Stage</span><span>Last outcome</span><span>Potential</span><span>Actions</span></div>${L.sort(SORTS[ui.sort]||SORTS.new).slice(0,ui.lim).map(l=>{
     const lc=(by.get(l.id)||[]).slice().reverse(),n=lc.length,rc=lc.filter(c=>c.tech==="answered").length,nn=lc.filter(c=>c.tech==="no_answer").length;
     const sub=[l.rating!=null?`<span class="stars">★ ${l.rating.toFixed(1)}</span>${l.reviews!=null?` (${l.reviews.toLocaleString("en-GB")})`:""}`:"",l.first?esc(l.first):""].filter(Boolean).join(" · ");
-    return`<div class="r lk" style="--cols:${cols}" data-act="lead" data-v="${l.id}" tabindex="0" role="link" aria-label="Open ${esc(l.name)}"><span class="mn nm"><a class="lp-nm" href="#/leads/${l.id}" data-act="lead" data-v="${l.id}"><b>${esc(l.name)}</b></a><button type="button" class="np-ic ${ncs.get(l.id)?"has":""}" data-act="npv" data-v="${l.id}" aria-haspopup="dialog" aria-label="Notes for ${esc(l.name)}: ${ncs.get(l.id)||0}">${ic("note",14)}${ncs.get(l.id)?`<b>${ncs.get(l.id)}</b>`:""}</button>${l.dnc?` <span class="st rd" style="font-size:11px;padding:1px 7px">Do not contact</span>`:""}${sub?`<br><small>${sub}</small>`:""}</span><span class="ph" data-l="Telephone">${phoneCell(l)}</span><span data-l="Industry / niche">${esc(l.category||"—")}</span><span data-l="Location" title="${esc(l.address||"")}">${esc(cityOf(l)||"—")}${l.postcode?`<br><small>${esc(l.postcode)}</small>`:""}</span><span data-l="Call history">${n?`<b>${n}</b> call${n===1?"":"s"}<br><small>${rc} reached · ${nn} no answer</small>`:l.prev?`<small>Earlier calls imported</small>`:`<small>Never called</small>`}</span><span data-l="Stage">${STAGES[l.stage]}</span><span data-l="Last outcome">${lc[0]?`${ochip(okeyOf(lc[0]))}<br><small>${ago(lc[0].at)}</small>`:l.prev?`<span class="st ${PREVCOL[l.prev]||"gy"}"><i></i>${esc(l.prev)}</span><br><small>From import</small>`:"—"}</span><span data-l="Potential"><button class="pot ${leadPot(l)}" data-act="pot" data-v="${l.id}" aria-label="Change potential">${leadPot(l)[0].toUpperCase()+leadPot(l).slice(1)}</button></span><span class="act"><button class="btn sm lc" data-act="logmenu" data-v="${l.id}" aria-haspopup="menu">${ic("phone",15)} Log call ${ic("chev",13)}</button></span></div>`}).join("")}</div></div>${L.length>ui.lim?`<div style="padding:14px;text-align:center"><span class="sub">Showing ${ui.lim} of ${L.length.toLocaleString("en-GB")}</span> <button class="btn sm" data-act="more">Show 100 more</button></div>`:""}`:empty(chips.length||ui.q||ui.pf!=="All"||ui.batch!=="All"?"No leads match these filters.":"No leads yet.",chips.length?`<button class="btn sm" data-act="fclear">Clear all filters</button>`:`<button class="btn pri sm" data-act="openImport">Import leads</button> <button class="btn sm" data-act="openLead">Add one by hand</button>`);
+    return`<div class="r lk" style="--cols:${cols}" data-act="lead" data-v="${l.id}" tabindex="0" role="link" aria-label="Open ${esc(l.name)}"><span class="mn nm"><a class="lp-nm" href="#/leads/${l.id}" data-act="lead" data-v="${l.id}"><b>${esc(l.name)}</b></a><button type="button" class="np-ic ${ncs.get(l.id)?"has":""}" data-act="npv" data-v="${l.id}" aria-haspopup="dialog" aria-label="Notes for ${esc(l.name)}: ${ncs.get(l.id)||0}">${ic("note",14)}${ncs.get(l.id)?`<b>${ncs.get(l.id)}</b>`:""}</button>${l.dnc?` <span class="st rd" style="font-size:11px;padding:1px 7px">Do not contact</span>`:""}${sub?`<br><small>${sub}</small>`:""}</span><span class="ph" data-l="Telephone">${phoneCell(l)}</span><span data-l="Industry / niche">${esc(l.category||"—")}</span><span data-l="Location" title="${esc(l.address||"")}">${esc(cityOf(l)||"—")}${l.postcode?`<br><small>${esc(l.postcode)}</small>`:""}</span><span data-l="Call history">${n?`<b>${n}</b> call${n===1?"":"s"}<br><small>${rc} reached · ${nn} no answer</small>`:l.prev?`<small>Earlier calls imported</small>`:`<small>Never called</small>`}</span><span data-l="Stage">${STAGES[l.stage]}</span><span data-l="Last outcome">${(()=>{const o=leadOc(l,by);return ocPill(o.label)+(o.at?`<br><small>${ago(o.at)}${o.rep?" · "+esc(o.rep):""}</small>`:o.src?`<br><small>From Zoho${o.rep?" · "+esc(o.rep):""}</small>`:"")})()}</span><span data-l="Potential"><button class="pot ${leadPot(l)}" data-act="pot" data-v="${l.id}" aria-label="Change potential">${leadPot(l)[0].toUpperCase()+leadPot(l).slice(1)}</button></span><span class="act"><button class="btn sm lc" data-act="logmenu" data-v="${l.id}" aria-haspopup="menu">${ic("phone",15)} Log call ${ic("chev",13)}</button></span></div>`}).join("")}</div></div>${L.length>ui.lim?`<div style="padding:14px;text-align:center"><span class="sub">Showing ${ui.lim} of ${L.length.toLocaleString("en-GB")}</span> <button class="btn sm" data-act="more">Show 100 more</button></div>`:""}`:empty(chips.length||ui.q||ui.pf!=="All"||ui.batch!=="All"?"No leads match these filters.":"No leads yet.",chips.length?`<button class="btn sm" data-act="fclear">Clear all filters</button>`:`<button class="btn pri sm" data-act="openImport">Import leads</button> <button class="btn sm" data-act="openLead">Add one by hand</button>`);
   const att={};[...S.calls].sort((a,b)=>a.at-b.at).forEach(c=>{const key=c.leadId||c.name;if(c.tech==="answered")att[key]=0;else if(c.tech==="no_answer"){att[key]=(att[key]||0)+1;c.att=att[key]}});
   const na=k.cin.filter(c=>c.tech==="no_answer").sort((a,b)=>b.at-a.at);
   const cb=k.calls.filter(c=>c.sales==="callback_requested").sort((a,b)=>(a.cbDone-b.cbDone)||a.cbAt-b.cbAt);
@@ -2008,6 +2021,62 @@ document.addEventListener("dragover",e=>{if(e.target.closest&&e.target.closest("
 document.addEventListener("dragleave",e=>{const z=$("#dz");if(z)z.classList.remove("on")});
 document.addEventListener("drop",e=>{if(e.target.closest&&e.target.closest("#dz")){e.preventDefault();const f=e.dataTransfer.files[0];if(f)impLoadFile(f)}});
 $("#main").addEventListener("scroll",()=>{if(ui.lm&&Date.now()-ui.lmAt>400)closeLM()},{passive:true});
+
+/* =============== outcomes =============== */
+const OCANON={"call me back":"Call back","decision maker not here":"Decision maker unavailable","guaranteed/ready to book":"Ready to book"};
+const OCOL={"Not called":"nc","No answer":"na","Voicemail":"vm","Busy":"vm","Invalid lead":"bad","Invalid number":"bad","Wrong number":"bad","Failed":"bad","Not interested":"neg","Hard no":"neg","Already has a website":"neg2","Maybe":"may","Follow up":"may","Call back":"may","Decision maker unavailable":"may","Conversation completed":"may","Answered":"may","Interested":"pos","Ready to book":"pos","Meeting booked":"pos","Presentation booked":"pos","Sale closed":"pos"};
+const OCORDER=["Interested","Ready to book","Meeting booked","Presentation booked","Sale closed","Maybe","Follow up","Call back","Decision maker unavailable","Conversation completed","Answered","No answer","Voicemail","Busy","Not interested","Already has a website","Hard no","Wrong number","Invalid number","Invalid lead","Failed","Not called"];
+const ocLabel=s=>{s=String(s||"").trim();return OCANON[s.toLowerCase()]||s};
+const ocPill=l=>`<span class="oc ${OCOL[l]||"oth"}">${esc(l)}</span>`;
+function leadOc(l,by){
+  const a=(by||callsByLead()).get(l.id),c=a&&a.length?a[a.length-1]:null;
+  if(c)return{label:ocLabel(OUTL[okeyOf(c)]||"Answered"),at:c.at,src:c.src==="Zoho CRM"?"Zoho":"21clicks",rep:c.owner||"",note:c.note||""};
+  if(l.prev)return{label:ocLabel(l.prev),at:null,src:"Zoho",rep:hzRep(l)||"",note:""};
+  return{label:"Not called",at:null,src:"",rep:l.owner||"",note:""};
+}
+const ocNew=()=>({sel:[],rep:"All",cat:"All",city:"All",src:"All",when:"all",sort:"recent"});
+PAGES.outcomes=function(){
+  const o=ui.oc||(ui.oc=ocNew()),by=callsByLead(),now=Date.now(),q=(ui.q||"").toLowerCase();
+  const base=S.leads.filter(l=>!l.won&&own(l)).map(l=>({l,o:leadOc(l,by)}));
+  const WH={all:0,today:1,"7":7,"30":30};
+  const pool=base.filter(x=>{const l=x.l;
+    if(o.rep!=="All"&&(x.o.rep||"Unassigned")!==o.rep)return false;
+    if(o.cat!=="All"&&(l.category||"")!==o.cat)return false;
+    if(o.city!=="All"&&(cityOf(l)||"")!==o.city)return false;
+    if(o.src!=="All"&&x.o.src!==o.src)return false;
+    if(o.when!=="all"){if(!x.o.at)return false;const d=WH[o.when];if(o.when==="today"?new Date(x.o.at).toDateString()!==new Date().toDateString():now-x.o.at>d*DAY)return false}
+    if(q&&![l.name,l.phone,l.phone2,l.postcode,l.address,x.o.note].some(f=>(f||"").toLowerCase().includes(q)))return false;
+    return true});
+  const cnt={};pool.forEach(x=>cnt[x.o.label]=(cnt[x.o.label]||0)+1);
+  const labels=Object.keys(cnt).sort((a,b)=>{const i=OCORDER.indexOf(a),j=OCORDER.indexOf(b);return(i<0?99:i)-(j<0?99:j)||a.localeCompare(b)});
+  o.sel.forEach(s=>{if(!labels.includes(s))labels.push(s)});
+  const withOc=pool.filter(x=>x.o.label!=="Not called").length;
+  let L=pool.filter(x=>o.sel.length?o.sel.includes(x.o.label):x.o.label!=="Not called");
+  const SO={recent:(a,b)=>(b.o.at||0)-(a.o.at||0)||a.l.name.localeCompare(b.l.name),name:(a,b)=>a.l.name.localeCompare(b.l.name),loc:(a,b)=>(cityOf(a.l)||"~").localeCompare(cityOf(b.l)||"~")||a.l.name.localeCompare(b.l.name)};
+  L=L.sort(SO[o.sort]||SO.recent);
+  const uniq=f=>[...new Set(base.map(f).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+  const reps=[...new Set(base.map(x=>x.o.rep||"Unassigned"))].sort();
+  const sel=(k,all,opts,lab)=>`<select class="sel" data-ocs="${k}" aria-label="${lab}"><option value="All">${all}</option>${opts.map(v=>`<option value="${esc(v)}" ${o[k]===v?"selected":""}>${esc(v)}</option>`).join("")}</select>`;
+  const dirty=o.sel.length||o.rep!=="All"||o.cat!=="All"||o.city!=="All"||o.src!=="All"||o.when!=="all"||ui.q;
+  const cols="minmax(150px,1.3fr) 214px minmax(90px,.8fr) minmax(92px,.8fr) 176px 96px 118px 112px";
+  const rows=L.slice(0,ui.lim).map(x=>{const l=x.l,t=x.o;
+    return`<div class="r lk" style="--cols:${cols}" data-act="lead" data-v="${l.id}" tabindex="0" role="link" aria-label="Open ${esc(l.name)}"><span class="mn nm"><a class="lp-nm" href="#/leads/${l.id}" data-act="lead" data-v="${l.id}"><b>${esc(l.name)}</b></a>${t.note?`<br><small>“${esc(t.note.length>60?t.note.slice(0,58)+"…":t.note)}”</small>`:""}</span><span class="ph" data-l="Telephone">${phoneCell(l)}</span><span data-l="Industry / niche">${esc(l.category||"—")}</span><span data-l="Location">${esc(cityOf(l)||"—")}${l.postcode?`<br><small>${esc(l.postcode)}</small>`:""}</span><span data-l="Outcome">${ocPill(t.label)}</span><span data-l="Rep">${esc(t.rep||"—")}</span><span data-l="When">${t.at?`${ago(t.at)}`:t.src?"Zoho import":"—"}</span><span class="act"><button class="btn sm lc" data-act="logmenu" data-v="${l.id}" aria-haspopup="menu">${ic("phone",15)} Log call ${ic("chev",13)}</button></span></div>`}).join("");
+  const table=L.length?`<div class="hs"><div class="dt wide"><div class="r h" style="--cols:${cols}"><span>Business</span><span>Telephone</span><span>Industry / niche</span><span>Location</span><span>Outcome</span><span>Rep</span><span>Last called</span><span>Actions</span></div>${rows}</div></div>${L.length>ui.lim?`<div style="padding:14px;text-align:center"><span class="sub">Showing ${ui.lim} of ${L.length.toLocaleString("en-GB")}</span> <button class="btn sm" data-act="more">Show 100 more</button></div>`:""}`:empty("No leads match these filters.",dirty?`<button class="btn sm" data-act="ocreset">Clear all filters</button>`:"");
+  return`<div class="wrap">${head("Outcomes","Every lead by the result of its latest call. Pick one or more outcomes, then narrow by rep, niche, area or date.")}
+  <div class="octiles" role="group" aria-label="Outcomes"><button type="button" class="octile all" data-act="ocall" aria-pressed="${!o.sel.length}">All outcomes <b>${withOc.toLocaleString("en-GB")}</b></button>${labels.map(lb=>`<button type="button" class="octile" data-act="ocsel" data-v="${esc(lb)}" aria-pressed="${o.sel.includes(lb)}">${ocPill(lb)}<b>${(cnt[lb]||0).toLocaleString("en-GB")}</b></button>`).join("")}</div>
+  <div class="ocf"><input class="fi" type="search" data-q placeholder="Search name, phone, notes" value="${esc(ui.q)}" aria-label="Search" style="max-width:260px">${sel("rep","All reps",reps,"Rep")}${sel("cat","All niches",uniq(x=>x.l.category),"Industry or niche")}${sel("city","All areas",uniq(x=>cityOf(x.l)),"Area")}${sel("src","Any source",["21clicks","Zoho"],"Source of the outcome")}${sel("when","Any time",[],"Last called").replace('<option value="All">Any time</option>',`<option value="all">Any time</option>${[["today","Today"],["7","Last 7 days"],["30","Last 30 days"]].map(([v,t])=>`<option value="${v}" ${o.when===v?"selected":""}>${t}</option>`).join("")}`)}<select class="sel" data-ocs="sort" aria-label="Sort"><option value="recent" ${o.sort==="recent"?"selected":""}>Newest call first</option><option value="name" ${o.sort==="name"?"selected":""}>Name A to Z</option><option value="loc" ${o.sort==="loc"?"selected":""}>Area A to Z</option></select>${dirty?`<button type="button" class="btn sm ghost" data-act="ocreset">Clear all</button>`:""}</div>
+  <div class="fsum"><span class="t">${L.length.toLocaleString("en-GB")} lead${L.length===1?"":"s"}</span></div>
+  <div class="card" style="margin-bottom:16px">${table}</div></div>`;
+};
+document.addEventListener("click",e=>{const el=e.target.closest("[data-act]");if(!el)return;const a=el.dataset.act;
+  if(!["ocsel","ocall","ocreset"].includes(a))return;e.stopPropagation();
+  const o=ui.oc||(ui.oc=ocNew());
+  if(a==="ocsel"){const v=el.dataset.v,i=o.sel.indexOf(v);if(i>=0)o.sel.splice(i,1);else o.sel.push(v)}
+  else if(a==="ocall")o.sel=[];
+  else{ui.oc=ocNew();ui.q=""}
+  ui.lim=100;render()},true);
+document.addEventListener("change",e=>{const t=e.target;if(!t||!t.dataset||!t.dataset.ocs)return;e.stopPropagation();const o=ui.oc||(ui.oc=ocNew());o[t.dataset.ocs]=t.value;ui.lim=100;render()},true);
+
 /* =============== shared cloud (Supabase) =============== */
 const CLOUD={url:"https://qemczulkihrsmshaqabs.supabase.co",key:"sb_publishable_yw16KEGriucBHyOuvA8-GA_bwQywWvU"};
 const KINDS=["sales","leads","clients","projects","tasks","calls","content","activity","notes","contacts","deals","docs","hist","tpls","rules","outbox","filters"];
