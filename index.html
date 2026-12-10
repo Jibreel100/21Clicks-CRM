@@ -492,9 +492,33 @@ div.lp-err{background:var(--rd-bg);border:1px solid var(--rd-c);color:var(--rd-f
 .thbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
 .thinfo{color:var(--muted);font-size:13px}
 .tgl{display:flex;gap:10px;align-items:flex-start;margin-top:14px}.tgl input{width:18px;height:18px;accent-color:var(--accent);margin-top:2px}
+
+/* ---- sign-in + shared status ---- */
+body.gated #shell,body.gated #modalRoot{visibility:hidden}
+#gate{position:fixed;inset:0;z-index:300;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}
+#gate[hidden]{display:none}
+.gcard{width:100%;max-width:400px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 28px}
+.gcard .lg{margin:0 0 22px;padding:0}
+.gcard h1{font-size:21px;margin:0 0 4px;color:var(--ink-strong)}
+.gsub{color:var(--muted);margin:0 0 14px}
+.gload{color:var(--muted);margin:6px 0 0}
+.gwho{border:0;padding:0;margin:14px 0 0}.gwho legend{padding:0}
+.gmsg{min-height:20px;margin:12px 0 4px;color:#FF9AA2;font-size:13.5px}.gmsg.ok{color:var(--accent)}
+.gbtn{width:100%;margin-top:6px;justify-content:center}
+.gsw{margin:16px 0 0;color:var(--muted);text-align:center}.gsw .back{display:inline;padding:0;color:var(--accent2);font-weight:600}
+#cloudbar{margin-top:10px;font-size:12.5px;color:var(--muted)}
+#cloudbar .cst{display:flex;align-items:center;gap:8px;color:var(--ink2)}
+.cdot{width:8px;height:8px;border-radius:50%;background:#35D07F;flex:none}.cdot.wait{background:#F2B84B}.cdot.bad{background:#FF6B78}
+#cloudbar .cwho{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+#cloudbar .cwho span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#side.min #cloudbar{display:none}
+.gpick{display:flex;gap:12px;margin:6px 0 2px}.gp{flex:1;display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 10px;border:1px solid var(--line2);border-radius:14px;background:var(--card2);color:var(--ink-strong);font-size:16px;font-weight:600;cursor:pointer}.gp:hover,.gp:focus-visible{border-color:var(--accent);background:var(--card)}.gp .av{width:44px;height:44px;font-size:18px}
+#cloudbar .cbt{display:flex;gap:6px;flex:none}
 </style>
 </head>
 <body>
+<div id="gate" hidden></div>
+<input type="file" id="bkfile" accept=".json,application/json" hidden>
 <div id="shell">
   <aside id="side" aria-label="Main navigation">
     <div class="lg" role="img" aria-label="21clicks CRM. It starts with one."><div class="wmw"><span class="wm"><b>21</b><i>CLICKS</i></span><em class="wcrm">CRM</em></div><small class="wtag">IT STARTS WITH ONE</small></div>
@@ -502,6 +526,7 @@ div.lp-err{background:var(--rd-bg);border:1px solid var(--rd-c);color:var(--rd-f
     <nav id="nav"></nav>
     <button class="nv" data-act="collapse" id="colbtn" title="Collapse menu" style="margin-top:8px"></button>
     <div class="os"><small>Switch project</small><select class="sel" data-sel="project" id="pswitch" style="width:100%;margin-top:6px" aria-label="Switch project"></select></div>
+    <div id="cloudbar"></div>
   </aside>
   <div id="scrim"></div>
   <div id="col">
@@ -512,6 +537,7 @@ div.lp-err{background:var(--rd-bg);border:1px solid var(--rd-c);color:var(--rd-f
 <div id="modalRoot"></div><div id="toast" role="status"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script>
 /* =============== state =============== */
 /* =============== theme engine =============== */
@@ -570,7 +596,8 @@ const mkData=()=>JSON.parse(JSON.stringify(DEF));
 let ST;try{ST=JSON.parse(localStorage.getItem(KEY))}catch(e){ST=null}
 ST=Object.assign({pjs:[],data:{}},ST||{});ST.cur=null;
 let S=null; // data of the open project
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({pjs:ST.pjs,data:ST.data}));return true}catch(e){return false}};
+const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify({pjs:ST.pjs,data:ST.data}));return true}catch(e){return false}};
+const save=()=>{const ok=saveLocal();cloudDirty();return ok};
 const avc=n=>n==="Team"?"T":"c"+(Math.max(0,(S?S.reps:[]).indexOf(n))%6);
 const ui={page:"overview",period:"this",person:"Team",pop:null,tab:"leads",lt:"leads",pf:"All",q:"",tf:"open",wf:"All",sort:"new",imp:null,lim:100,batch:"All",lm:null,th:null,thScope:"org",f:null,fp:false,alt:{},tm:null,lid:null,lp:null};
 const $=s=>document.querySelector(s);
@@ -1529,7 +1556,7 @@ PAGES.settings=function(){
   <label class="lab" for="bd">Default delivery time (days)</label><input class="fi" id="bd" name="bd" type="number" min="1" value="${S.buildDays}"><div class="acts"><button class="btn pri" type="submit">Save</button></div></form></div>
   <div class="card"><h2>Reps</h2><p class="sub">The people you choose between when logging sales, leads, tasks and calls.</p><div style="margin:10px 0">${S.reps.map(r=>`<div class="act-i" style="align-items:center"><span style="display:flex;gap:10px;align-items:center"><span class="av ${avc(r)}">${esc(r[0])}</span>${esc(r)}</span><button class="btn sm ghost" data-act="delrep" data-v="${esc(r)}">Remove</button></div>`).join("")}</div><form data-form="addrep" style="display:flex;gap:10px"><input class="fi" name="name" placeholder="Add a rep" required aria-label="New rep name"><button class="btn pri" type="submit">Add</button></form></div>
   <div class="card"><h2>This project</h2><form data-form="renameproj"><label class="lab" for="pn">Project name</label><input class="fi" id="pn" name="name" value="${esc(ST.pjs.find(x=>x.id===ST.cur).name)}" required><div class="acts" style="justify-content:space-between"><button type="button" class="btn" data-act="delproj">Delete project</button><button class="btn pri" type="submit">Rename</button></div></form></div>
-  <div class="card"><h2>Data</h2><p class="sub">Everything in this preview is saved in your browser only. In the real app it is your database.</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">${hasSample()?`<button class="btn" data-act="rmsample">Remove sample data</button>`:`<button class="btn" data-act="demo">Add sample data</button>`}<button class="btn" data-act="clear">Clear everything</button></div></div></div></div>`}
+  <div class="card"><h2>Data</h2><p class="sub">${CL.on?"Everything is saved to the shared database, so Jibreel and Ash see the same leads and calls.":"Everything here is saved in this browser only."} Download a backup file any time, or restore one.</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn" data-act="bkdl">Download backup</button><button class="btn" data-act="bkup">Restore from backup</button>${hasSample()?`<button class="btn" data-act="rmsample">Remove sample data</button>`:`<button class="btn" data-act="demo">Add sample data</button>`}<button class="btn" data-act="clear">Clear everything</button></div></div></div></div>`}
 
 /* =============== appearance settings =============== */
 const thHasPref=()=>!!(S.allowUser!==false&&ui.person!=="Team"&&S.prefs&&S.prefs[ui.person]);
@@ -1773,7 +1800,7 @@ function homePage(){
   return`<div class="wrap" style="max-width:1100px;padding-top:24px"><div class="head"><div><div class="lg hm-lg" role="img" aria-label="21clicks CRM. It starts with one."><div class="wmw"><span class="wm"><b>21</b><i>CLICKS</i></span><em class="wcrm">CRM</em></div><small class="wtag">IT STARTS WITH ONE</small></div><h1 style="font-size:36px">The CRM</h1><p>Pick a project, or add a new one. Each project keeps its own leads, sales, clients and numbers.</p></div><div class="ctrls"><button class="btn pri" data-act="addProject">${ic("plus",18)} Add project</button></div></div>
   ${ST.pjs.length?`<div class="grid hgrid">${cards}<button class="addpc" data-act="addProject">${ic("plus",28)}Add project</button></div>`:`<div class="card" style="text-align:center;padding:48px 20px"><h2 style="font-size:22px">No projects yet</h2><p class="sub" style="margin:8px 0 18px">Add your first project, for example 21Clicks. Everything for it appears once you start recording leads and sales.</p><button class="btn pri" data-act="addProject">${ic("plus",18)} Add project</button></div>`}</div>`}
 function setProject(id){ui.tm=null;ui.f=null;ui.fp=false;ui.th=null;ui.batch="All";ST.cur=id;ui.page="overview";ui.pop=null;ui.q="";ui.pf="All";ui.wf="All";ui.tf="open";
-  if(id){S=Object.assign(mkData(),ST.data[id]);ST.data[id]=S;let p=null;try{p=localStorage.getItem("c21person:"+id)}catch(e){}ui.person=(p==="Team"||S.reps.includes(p))?p:"Team"}else S=null}
+  if(id){S=Object.assign(mkData(),ST.data[id]);ST.data[id]=S;let p=null;try{p=localStorage.getItem("c21person:"+id)}catch(e){}ui.person=(p==="Team"||S.reps.includes(p))?p:(CL.on&&S.reps.includes(CL.person)?CL.person:"Team")}else S=null}
 function newProjectModal(){const last=ST.pjs.length?ST.data[ST.pjs[ST.pjs.length-1].id].reps.join(", "):"Jibreel, Ash";
   modal(`<h2>Add project</h2><p class="sub" style="color:var(--muted)">A separate workspace with its own leads, sales, clients and numbers.</p><form data-form="newproject"><label class="lab" for="np1">Project name</label><input class="fi" id="np1" name="name" required placeholder="e.g. 21Clicks" autocomplete="off"><label class="lab" for="np2">Reps on this project (separate with commas)</label><input class="fi" id="np2" name="reps" required value="${esc(last)}"><label style="display:flex;gap:10px;align-items:center;margin-top:14px;color:var(--ink)"><input type="checkbox" name="sample" checked style="width:18px;height:18px;accent-color:var(--accent)"> Start with sample data (remove it in one click)</label><div class="acts"><button type="button" class="btn" data-act="mclose">Cancel</button><button class="btn pri" type="submit">Create project</button></div></form>`)}
 function confirmModal(title,text,act){modal(`<h2>${title}</h2><p style="margin:10px 0;color:var(--muted)">${text}</p><div class="acts"><button class="btn" data-act="mclose">Cancel</button><button class="btn pri" data-act="do" data-v="${act}">Confirm</button></div>`)}
@@ -1980,7 +2007,235 @@ document.addEventListener("dragover",e=>{if(e.target.closest&&e.target.closest("
 document.addEventListener("dragleave",e=>{const z=$("#dz");if(z)z.classList.remove("on")});
 document.addEventListener("drop",e=>{if(e.target.closest&&e.target.closest("#dz")){e.preventDefault();const f=e.dataTransfer.files[0];if(f)impLoadFile(f)}});
 $("#main").addEventListener("scroll",()=>{if(ui.lm&&Date.now()-ui.lmAt>400)closeLM()},{passive:true});
-route();render();
+/* =============== shared cloud (Supabase) =============== */
+const CLOUD={url:"https://qemczulkihrsmshaqabs.supabase.co",key:"sb_publishable_yw16KEGriucBHyOuvA8-GA_bwQywWvU"};
+const KINDS=["sales","leads","clients","projects","tasks","calls","content","activity","notes","contacts","deals","docs","hist","tpls","rules","outbox","filters"];
+const CL={on:false,sb:null,me:null,email:"",person:null,snap:new Map(),since:"",dirty:false,busy:false,again:false,t:null,poll:null,pulling:false,late:false,state:"off",at:0,err:""};
+const G={mode:"in",busy:false,msg:"",ok:false};
+function cstr(v){if(v===null||typeof v!=="object")return JSON.stringify(v);if(Array.isArray(v))return"["+v.map(x=>x===undefined?"null":cstr(x)).join(",")+"]";const k=Object.keys(v).filter(x=>v[x]!==undefined).sort();return"{"+k.map(x=>JSON.stringify(x)+":"+cstr(v[x])).join(",")+"}"}
+const ckey=(p,k,i)=>p+"\u0001"+k+"\u0001"+i;
+function cloudDirty(){if(!CL.on)return;CL.dirty=true;cloudChip();clearTimeout(CL.t);CL.t=setTimeout(cloudPush,700)}
+function metaOf(D){const m={};for(const k in D)if(!KINDS.includes(k))m[k]=D[k];return m}
+function cloudScan(){
+  const rows=[],seen=new Set();
+  const add=(pid,kind,id,data)=>{const key=ckey(pid,kind,id),s=cstr(data);seen.add(key);if(CL.snap.get(key)!==s)rows.push({project_id:pid,kind,id,data,deleted:false,_k:key,_s:s})};
+  for(const p of ST.pjs){
+    add(p.id,"project",p.id,{name:p.name,created:p.created||0});
+    const D=ST.data[p.id];if(!D)continue;
+    add(p.id,"meta","meta",metaOf(D));
+    for(const kind of KINDS){const a=D[kind];if(!Array.isArray(a))continue;for(const it of a){if(!it||typeof it!=="object")continue;if(!it.id)it.id=uid();add(p.id,kind,String(it.id),it)}}
+  }
+  for(const key of CL.snap.keys()){if(!seen.has(key)){const [pid,kind,id]=key.split("\u0001");rows.push({project_id:pid,kind,id,data:{},deleted:true,_k:key,_s:null})}}
+  return rows;
+}
+async function cloudPush(){
+  if(!CL.on)return;
+  if(CL.busy){CL.again=true;return}
+  CL.busy=true;CL.again=false;cloudChip();
+  try{
+    const rows=cloudScan();
+    for(let i=0;i<rows.length;i+=300){
+      const part=rows.slice(i,i+300);
+      const {error}=await CL.sb.from("crm_items").upsert(part.map(r=>({project_id:r.project_id,kind:r.kind,id:r.id,data:r.data,deleted:r.deleted})),{onConflict:"project_id,kind,id"});
+      if(error)throw error;
+      for(const r of part){if(r.deleted)CL.snap.delete(r._k);else CL.snap.set(r._k,r._s)}
+    }
+    CL.err="";CL.at=Date.now();CL.dirty=CL.again;CL.state=CL.again?"saving":"ok";
+  }catch(e){CL.err=(e&&e.message)||"Can't reach the server";CL.state="err";clearTimeout(CL.t);CL.t=setTimeout(cloudPush,8000)}
+  CL.busy=false;cloudChip();
+  if(CL.again){CL.again=false;cloudPush()}
+}
+async function cloudFetch(since,loud){
+  const out=[];let from=0;
+  for(;;){
+    let q=CL.sb.from("crm_items").select("project_id,kind,id,data,deleted,updated_at").order("updated_at",{ascending:true}).order("project_id").order("kind").order("id").range(from,from+999);
+    if(since)q=q.gte("updated_at",since);
+    const {data,error}=await q;if(error)throw error;
+    out.push(...data);if(data.length<1000)break;from+=1000;
+    if(loud)setGate("Loading your CRM… "+out.length.toLocaleString("en-GB")+" records");
+  }
+  return out;
+}
+function cloudApply(rows){
+  let changed=0;
+  const bump=r=>{if(r.updated_at&&r.updated_at>CL.since)CL.since=r.updated_at};
+  for(const r of rows)bump(r);
+  for(const r of rows.filter(x=>x.kind==="project")){
+    const key=ckey(r.project_id,"project",r.id);
+    if(r.deleted){if(ST.pjs.some(p=>p.id===r.id)){ST.pjs=ST.pjs.filter(p=>p.id!==r.id);delete ST.data[r.id];changed++}CL.snap.delete(key);continue}
+    const s=cstr(r.data),cur=ST.pjs.find(p=>p.id===r.id);
+    if(cur&&CL.snap.get(key)!==cstr({name:cur.name,created:cur.created||0}))continue;
+    if(CL.snap.get(key)===s&&cur)continue;
+    if(cur){cur.name=r.data.name;cur.created=r.data.created}else{ST.pjs.push({id:r.id,name:r.data.name,created:r.data.created||0});if(!ST.data[r.id])ST.data[r.id]=mkData()}
+    CL.snap.set(key,s);changed++;
+  }
+  for(const r of rows){
+    if(r.kind==="project")continue;
+    const D=ST.data[r.project_id];if(!D)continue;
+    const key=ckey(r.project_id,r.kind,r.id);
+    if(r.kind==="meta"){
+      const s=cstr(r.data);if(CL.snap.get(key)===s)continue;
+      if(CL.snap.has(key)&&CL.snap.get(key)!==cstr(metaOf(D)))continue;
+      for(const k in r.data)D[k]=r.data[k];CL.snap.set(key,s);changed++;continue}
+    if(!KINDS.includes(r.kind))continue;
+    if(!Array.isArray(D[r.kind]))D[r.kind]=[];
+    const a=D[r.kind],i=a.findIndex(x=>String(x.id)===r.id),old=i>=0?a[i]:null;
+    if(r.deleted){
+      if(old&&CL.snap.has(key)&&CL.snap.get(key)!==cstr(old))continue;
+      if(old){a.splice(i,1);changed++}CL.snap.delete(key);continue}
+    const s=cstr(r.data);
+    if(CL.snap.get(key)===s&&old)continue;
+    if(old&&CL.snap.get(key)!==cstr(old))continue;
+    if(old)a[i]=r.data;else a.push(r.data);
+    CL.snap.set(key,s);changed++;
+  }
+  for(const p of ST.pjs){const D=ST.data[p.id];if(D&&Array.isArray(D.activity)&&changed)D.activity.sort((x,y)=>(y.t||0)-(x.t||0))}
+  return changed;
+}
+const uiBusy=()=>{const m=$("#modalRoot");if(m&&m.classList.contains("on"))return true;const a=document.activeElement;return!!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.closest("#main"))};
+function cloudShow(){
+  if(ST.cur&&!ST.pjs.some(p=>p.id===ST.cur)){setProject(null)}else if(ST.cur){S=ST.data[ST.cur]}
+  THKEY="";render();
+}
+async function cloudPull(){
+  if(!CL.on||CL.pulling)return;CL.pulling=true;
+  try{
+    const rows=await cloudFetch(CL.since?new Date(new Date(CL.since).getTime()-30000).toISOString():"");
+    const n=cloudApply(rows);
+    if(n){saveLocal();if(uiBusy())CL.late=true;else{cloudShow();CL.late=false}}
+    else if(CL.late&&!uiBusy()){cloudShow();CL.late=false}
+    if(!CL.dirty&&CL.state!=="saving"){CL.state="ok";CL.err=""}
+  }catch(e){CL.state="err";CL.err=(e&&e.message)||"Can't reach the server"}
+  CL.pulling=false;cloudChip();
+}
+function startPolling(){clearInterval(CL.poll);CL.poll=setInterval(()=>{if(!document.hidden)cloudPull()},15000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)cloudPull()})}
+const tm=t=>new Date(t).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});
+function cloudChip(){
+  const el=$("#cloudbar");if(!el)return;
+  if(!CL.on){el.innerHTML="";return}
+  const st=CL.state==="err"?`<span class="cdot bad"></span>Not saved yet. Retrying…`:CL.busy||CL.dirty?`<span class="cdot wait"></span>Saving…`:`<span class="cdot"></span>Saved${CL.at?" · "+tm(CL.at):""}`;
+  el.innerHTML=`<div class="cst" role="status">${st}</div><div class="cwho"><span>${esc(CL.person||"")}</span><span class="cbt"><button type="button" class="btn sm ghost" data-act="whoswitch">Switch user</button><button type="button" class="btn sm ghost" data-act="signout">Sign out</button></span></div>`;
+}
+window.addEventListener("beforeunload",e=>{if(CL.on&&(CL.dirty||CL.state==="err")){e.preventDefault();e.returnValue=""}});
+/* ---- login screen ---- */
+function gateHtml(){
+  const up=G.mode==="up",claim=G.mode==="claim",load=G.mode==="load",pick=G.mode==="who";
+  const wm=`<div class="lg" role="img" aria-label="21clicks CRM"><div class="wmw"><span class="wm"><b>21</b><i>CLICKS</i></span><em class="wcrm">CRM</em></div><small class="wtag">IT STARTS WITH ONE</small></div>`;
+  if(load)return`<div class="gcard">${wm}<p class="gload" role="status">${esc(G.msg||"Loading…")}</p></div>`;
+  if(pick)return`<div class="gcard">${wm}<h1>Who's using the CRM?</h1><p class="gsub">Pick your name. Your calls and numbers are saved under it.</p><div class="gpick">${["Jibreel","Ash"].map(n=>`<button type="button" class="gp" data-act="who" data-v="${n}"><span class="av ${n==="Jibreel"?"c0":"c1"}">${n[0]}</span>${n}</button>`).join("")}</div><p class="gsw">${CL.on?`<button type="button" class="back" data-act="gcancel">Cancel</button>`:`Signed in as ${esc(CL.email)} · <button type="button" class="back" data-act="signout">Sign out</button>`}</p></div>`;
+  const who=`<label class="lab" for="g-code">Invite code</label><input class="fi" id="g-code" name="code" autocomplete="off" required placeholder="xxxx-xxxx-xxxx-xxxx">`;
+  return`<div class="gcard">${wm}<h1>${claim?"Enter the invite code":up?"Create the team login":"Sign in"}</h1>
+  <p class="gsub">${claim?"You're signed in, but this login isn't approved for the team yet.":up?"Create the one shared team login. You need the invite code.":"One login for the whole team. You pick Jibreel or Ash next."}</p>
+  <form id="gform" novalidate>${claim?"":`<label class="lab" for="g-mail">Email</label><input class="fi" id="g-mail" name="email" type="email" autocomplete="email" required><label class="lab" for="g-pw">Password</label><input class="fi" id="g-pw" name="password" type="password" autocomplete="${up?"new-password":"current-password"}" minlength="8" required>`}${up||claim?who:""}
+  <div class="gmsg ${G.ok?"ok":""}" role="alert">${esc(G.msg||"")}</div>
+  <button class="btn pri gbtn" type="submit" ${G.busy?"disabled":""}>${G.busy?"One moment…":claim?"Continue":up?"Create login":"Sign in"}</button></form>
+  <p class="gsw">${claim?`<button type="button" class="back" data-act="signout">Use a different account</button>`:up?`Already created it? <button type="button" class="back" data-act="gmode" data-v="in">Sign in</button>`:`First time? <button type="button" class="back" data-act="gmode" data-v="up">Create the team login</button>`}</p></div>`;
+}
+function showGate(mode,msg,ok){G.mode=mode||G.mode;G.msg=msg||"";G.ok=!!ok;G.busy=false;const g=$("#gate");g.hidden=false;document.body.classList.add("gated");g.innerHTML=gateHtml();const f=g.querySelector("input:not([type=radio])");if(f&&mode!=="load")f.focus()}
+function setGate(msg){if(G.mode==="load"&&!$("#gate").hidden){const p=$("#gate .gload");if(p)p.textContent=msg;return}showGate("load",msg)}
+function hideGate(){const g=$("#gate");g.hidden=true;g.innerHTML="";document.body.classList.remove("gated")}
+const nice=e=>{const m=(e&&e.message)||String(e||"");if(/invalid login/i.test(m))return"That email and password don't match.";if(/already registered|already exists/i.test(m))return"That email already has a login. Sign in instead.";if(/invite code/i.test(m))return"That invite code isn't right.";if(/password/i.test(m)&&/6|8|short|weak/i.test(m))return"Use a password with at least 8 characters.";if(/fetch|network|failed/i.test(m))return"Can't reach the server. Check your connection and try again.";if(/not confirmed/i.test(m))return"Confirm your email first. Open the link we sent you, then sign in.";if(/rate|too many/i.test(m))return"Too many tries. Wait a minute and try again.";return m||"Something went wrong."};
+async function gateSubmit(f){
+  if(G.busy)return;
+  const d=Object.fromEntries(new FormData(f).entries());
+  const mail=String(d.email||"").trim(),pw=String(d.password||"");
+  if(G.mode!=="claim"){if(!/^\S+@\S+\.\S+$/.test(mail)){showGate(null,"Enter your email address.");return}if(pw.length<8){showGate(null,"Use a password with at least 8 characters.");return}}
+  if(G.mode!=="in"&&!String(d.code||"").trim()){showGate(null,"Enter the invite code.");return}
+  G.busy=true;f.querySelector(".gbtn").disabled=true;f.querySelector(".gbtn").textContent="One moment…";
+  try{
+    if(G.mode==="in"){const {data,error}=await CL.sb.auth.signInWithPassword({email:mail,password:pw});if(error)throw error;await cloudStart(data.user)}
+    else if(G.mode==="up"){
+      const claim={code:String(d.code).trim()};
+      const {data,error}=await CL.sb.auth.signUp({email:mail,password:pw});if(error)throw error;
+      if(data.session){await cloudStart(data.session.user,claim)}
+      else{const r=await CL.sb.auth.signInWithPassword({email:mail,password:pw});
+        if(r.error){try{localStorage.setItem("c21claim",JSON.stringify(claim))}catch(x){}showGate("in","We've emailed you a confirmation link. Open it, then sign in here.",true)}
+        else await cloudStart(r.data.user,claim)}
+    }else{const {data}=await CL.sb.auth.getUser();await cloudStart(data.user,{code:String(d.code).trim()})}
+  }catch(e){showGate(null,nice(e))}
+}
+async function cloudStart(user,claim){
+  setGate("Signing you in…");
+  let {data:m,error}=await CL.sb.from("crm_members").select("user_id").eq("user_id",user.id).maybeSingle();
+  if(error){showGate("in",nice(error));return}
+  if(!m){
+    let c=claim;if(!c){try{c=JSON.parse(localStorage.getItem("c21claim")||"null")}catch(x){}}
+    if(!c){showGate("claim");return}
+    const r=await CL.sb.rpc("crm_claim",{p_code:c.code});
+    if(r.error){try{localStorage.removeItem("c21claim")}catch(x){}showGate("claim",nice(r.error));return}
+    try{localStorage.removeItem("c21claim")}catch(x){}
+  }
+  CL.me=user.id;CL.email=user.email||"";
+  let w=null;try{w=sessionStorage.getItem("c21who")}catch(x){}
+  if(w==="Jibreel"||w==="Ash"){CL.person=w;await cloudLoad()}else showGate("who");
+}
+function setWho(n){
+  CL.person=n;try{sessionStorage.setItem("c21who",n)}catch(x){}
+  for(const p of ST.pjs){try{localStorage.setItem("c21person:"+p.id,n)}catch(x){}}
+}
+async function pickWho(n){
+  setWho(n);
+  if(CL.on){ui.person=n;ui.th=null;ui.thScope=null;hideGate();THKEY="";render();cloudChip()}
+  else await cloudLoad();
+}
+async function cloudLoad(){
+  setGate("Loading your CRM…");
+  let rows;try{rows=await cloudFetch("",true)}catch(e){showGate("in",nice(e));return}
+  const hadLocal=ST.pjs.length>0;
+  if(rows.some(r=>r.kind==="project"&&!r.deleted)||!hadLocal){ST.pjs=[];ST.data={};ST.cur=null;S=null}
+  CL.snap=new Map();CL.since="";
+  cloudApply(rows);
+  CL.on=true;CL.state="ok";CL.at=Date.now();
+  setWho(CL.person);
+  saveLocal();
+  hideGate();
+  if(ST.pjs.length===1)setProject(ST.pjs[0].id);
+  route();render();cloudChip();startPolling();
+  if(hadLocal&&!rows.length){cloudDirty()}
+}
+async function cloudOut(){
+  try{await CL.sb.auth.signOut()}catch(e){}
+  try{sessionStorage.removeItem("c21who")}catch(e){}
+  try{localStorage.removeItem(KEY)}catch(e){}
+  CL.on=false;location.hash="";location.reload();
+}
+async function boot(){
+  if(!CLOUD.url||CLOUD.url.startsWith("__")){route();render();return}
+  if(!window.supabase){document.body.classList.add("gated");const g=$("#gate");g.hidden=false;g.innerHTML=`<div class="gcard"><p class="gmsg">Couldn't load the sign-in library. Check your connection and reload.</p></div>`;return}
+  CL.sb=supabase.createClient(CLOUD.url,CLOUD.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+  showGate("load","Opening…");
+  let ses=null;try{const r=await CL.sb.auth.getSession();ses=r.data.session}catch(e){}
+  if(ses)await cloudStart(ses.user);else showGate("in");
+}
+/* ---- backup ---- */
+function backupDownload(){
+  const blob=new Blob([JSON.stringify({app:"21clicks-crm",v:1,saved:Date.now(),pjs:ST.pjs,data:ST.data})],{type:"application/json"}),a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download="21clicks-backup-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast("Backup downloaded.")}
+let BK=null;
+function backupPick(file){
+  const r=new FileReader();r.onload=()=>{let o;try{o=JSON.parse(r.result)}catch(e){toast("That file isn't a backup.");return}
+    if(!o||o.app!=="21clicks-crm"||!Array.isArray(o.pjs)||!o.data){toast("That file isn't a 21clicks backup.");return}
+    BK=o;const n=o.pjs.map(p=>`<b>${esc(p.name)}</b> (${((o.data[p.id]&&o.data[p.id].leads)||[]).length.toLocaleString("en-GB")} leads)`).join(", ");
+    modal(`<h2>Restore this backup?</h2><p style="margin:10px 0;color:var(--muted)">${n}.<br>A project with the same name in this backup replaces the one here. Other projects are left alone.${CL.on?" Everyone on the team sees the result.":""}</p><div class="acts"><button class="btn" data-act="mclose">Cancel</button><button class="btn pri" data-act="bkgo">Restore</button></div>`)};
+  r.readAsText(file)}
+function backupGo(){
+  if(!BK)return;const o=BK;BK=null;
+  for(const p of o.pjs){const D=o.data[p.id];if(!D)continue;let tgt=ST.pjs.find(x=>x.id===p.id)||ST.pjs.find(x=>x.name===p.name);if(tgt){ST.data[tgt.id]=Object.assign(mkData(),D)}else{ST.pjs.push({id:p.id,name:p.name,created:p.created||Date.now()});ST.data[p.id]=Object.assign(mkData(),D)}}
+  if(ST.cur&&ST.data[ST.cur])S=ST.data[ST.cur];else if(ST.pjs.length===1)setProject(ST.pjs[0].id);
+  save();closeModal();THKEY="";render();toast("Backup restored.")}
+document.addEventListener("click",e=>{const el=e.target.closest("[data-act]");if(!el)return;const a=el.dataset.act;
+  if(!["signout","gmode","bkdl","bkup","bkgo","who","whoswitch","gcancel"].includes(a))return;e.stopPropagation();
+  if(a==="signout"){e.preventDefault();cloudOut()}
+  else if(a==="gmode"){G.mode=el.dataset.v;showGate(G.mode)}
+  else if(a==="bkdl")backupDownload();
+  else if(a==="bkup"){const i=$("#bkfile");i.value="";i.click()}
+  else if(a==="bkgo")backupGo();
+  else if(a==="who")pickWho(el.dataset.v);
+  else if(a==="whoswitch")showGate("who");
+  else if(a==="gcancel")hideGate()},true);
+document.addEventListener("change",e=>{if(e.target&&e.target.id==="bkfile"&&e.target.files[0])backupPick(e.target.files[0])});
+document.addEventListener("submit",e=>{if(e.target&&e.target.id==="gform"){e.preventDefault();e.stopPropagation();gateSubmit(e.target)}},true);
+boot();
 </script>
 </body>
 </html>
