@@ -2155,7 +2155,7 @@ async function gateSubmit(f){
   if(m==="code"&&!/^\d{4,10}$/.test(String(d.token||"").trim())){showGate(null,"Enter the numbers from the email.");return}
   G.busy=true;f.querySelector(".gbtn").disabled=true;f.querySelector(".gbtn").textContent="One moment…";
   try{
-    if(m==="in"){G.email=mail;const {error}=await CL.sb.auth.signInWithOtp({email:mail,options:{shouldCreateUser:true}});if(error)throw error;showGate("code","Code sent. Check your inbox and spam folder.",true)}
+    if(m==="in"){G.email=mail;const {error}=await CL.sb.auth.signInWithOtp({email:mail,options:{shouldCreateUser:true,emailRedirectTo:location.origin+location.pathname}});if(error)throw error;showGate("code","Code sent. Check your inbox and spam folder.",true)}
     else if(m==="code"){const {data,error}=await CL.sb.auth.verifyOtp({email:G.email,token:String(d.token).trim(),type:"email"});if(error)throw error;await cloudStart(data.user)}
     else if(m==="pw"){const {data,error}=await CL.sb.auth.signInWithPassword({email:mail,password:pw});if(error)throw error;await cloudStart(data.user)}
     else if(m==="up"){
@@ -2216,10 +2216,11 @@ async function cloudOut(){
 async function boot(){
   if(!CLOUD.url||CLOUD.url.startsWith("__")){route();render();return}
   if(!window.supabase){document.body.classList.add("gated");const g=$("#gate");g.hidden=false;g.innerHTML=`<div class="gcard"><p class="gmsg">Couldn't load the sign-in library. Check your connection and reload.</p></div>`;return}
-  CL.sb=supabase.createClient(CLOUD.url,CLOUD.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+  CL.sb=supabase.createClient(CLOUD.url,CLOUD.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   showGate("load","Opening…");
+  let linkErr="";try{const h=new URLSearchParams((location.hash||"").replace(/^#/,""));if(h.get("error_description")){linkErr=/expired|invalid/i.test(h.get("error_description"))?"That sign-in link has expired or was already used. Ask for a new one.":h.get("error_description").replace(/\+/g," ");history.replaceState(null,"",location.pathname)}}catch(e){}
   let ses=null;try{const r=await CL.sb.auth.getSession();ses=r.data.session}catch(e){}
-  if(ses)await cloudStart(ses.user);else showGate("in");
+  if(ses)await cloudStart(ses.user);else showGate("in",linkErr);
 }
 /* ---- backup ---- */
 function backupDownload(){
