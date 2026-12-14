@@ -67,11 +67,11 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .head p{color:var(--muted);margin-top:4px}
 .ctrls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end;position:relative}
 .sel{background:var(--card);border:1px solid var(--line);border-radius:10px;height:42px;padding:0 12px;min-width:0}
-.btn{height:42px;padding:0 16px;border-radius:10px;border:1px solid var(--line2);background:var(--card2);font-weight:600;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.btn{min-height:42px;padding:6px 16px;border-radius:10px;border:1px solid var(--line2);background:var(--card2);font-weight:600;display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:8px;line-height:1.25;white-space:normal}
 .btn:hover{border-color:var(--accent)}
 .btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .btn.pri:hover{filter:brightness(1.08)}
-.btn.sm{height:32px;padding:0 10px;font-size:12.5px}
+.btn.sm{min-height:32px;padding:4px 10px;font-size:12.5px}
 .btn.ghost{background:none}
 .prof{display:flex;align-items:center;gap:8px;height:42px;padding:0 12px 0 5px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
 .av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12px;background:var(--accent);color:var(--on-accent)}
@@ -155,7 +155,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stro
   .dt .r>.mn{grid-column:1/-1;font-weight:600;font-size:15px}
   .dt .r>.act{grid-column:1/-1}
 }
-.st{display:inline-block;border-radius:8px;padding:3px 10px;font-size:12.5px;font-weight:500;white-space:nowrap}
+.st{display:inline-block;border-radius:8px;padding:3px 10px;font-size:12.5px;font-weight:500;line-height:1.3;max-width:100%}
 .st.pu{background:var(--accent-soft);color:var(--accent2)}.st.am{background:var(--am-bg);color:var(--am-fg)}.st.bl{background:var(--bl-bg);color:var(--bl-fg)}.st.rd{background:var(--rd-bg);color:var(--rd-fg)}.st.gn{background:var(--gn-bg);color:var(--gn-fg)}.st.gy{background:var(--gy-bg);color:var(--muted)}
 .bar{height:6px;border-radius:9px;background:var(--bar);overflow:hidden;min-width:60px}
 .bar i{display:block;height:100%;background:var(--accent);border-radius:9px}
@@ -174,6 +174,7 @@ textarea.fi{height:auto;padding:10px 12px;resize:vertical}
 .lab{display:block;color:var(--muted);font-size:12.5px;margin:12px 0 5px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:560px){.two{grid-template-columns:1fr}}
+body{overflow-wrap:break-word}.card,.modal,.sum,.lp-card,.tk>*,.act-i>*,.lp-row>*{min-width:0}.chipsr span{white-space:normal;overflow-wrap:anywhere}
 .chipsr{display:flex;gap:8px;flex-wrap:wrap}
 .chipsr label{cursor:pointer}
 .chipsr input{position:absolute;opacity:0;pointer-events:none}
@@ -201,7 +202,7 @@ textarea.fi{height:auto;padding:10px 12px;resize:vertical}
 .lb.live{background:var(--gn-bg);color:var(--gn-fg)}.lb.model{background:var(--accent-soft);color:var(--accent2)}.lb.int{background:var(--am-bg);color:var(--am-fg)}
 .cap{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
 .act-i{padding:9px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
-.act-i small{color:var(--muted);white-space:nowrap}
+.act-i small{color:var(--muted)}
 .pv{display:inline-block;margin-left:8px;font-size:11px;color:var(--amber-t);border:1px solid var(--am-bg);border-radius:99px;padding:1px 8px;vertical-align:middle;font-weight:500}
 .av.c0{background:var(--accent)}.av.c1{background:#3B82F6;color:#06101f}.av.c2{background:#38BDF8;color:#06101f}.av.c3{background:#22C55E;color:#06101f}.av.c4{background:#F59E0B;color:#1a1000}.av.c5{background:#F87171;color:#1a0505}
 .back{display:flex;align-items:center;gap:6px;background:none;border:0;color:var(--muted);padding:4px 10px;font-weight:500;text-align:left}
@@ -230,7 +231,7 @@ body.home #side,body.home #topbar,body.home #scrim{display:none!important}
 .btn.lc{border-color:var(--accent);color:var(--accent2)}.btn.lc:hover{background:var(--accent-soft)}
 .lcm{position:fixed;z-index:90;width:min(430px,calc(100vw - 16px));background:var(--card2);border:1px solid var(--line2);border-radius:14px;padding:10px;box-shadow:0 12px 28px #0008}
 .lcm .lh{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:4px 8px 8px;border-bottom:1px solid var(--line);margin-bottom:8px}
-.lcm .lh b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lcm .lh small{color:var(--muted);white-space:nowrap}
+.lcm .lh b{overflow-wrap:anywhere}.lcm .lh small{color:var(--muted);white-space:nowrap}
 .lcols{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
 .lt{padding:8px 8px 4px;font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
 .lo{display:flex;align-items:center;gap:9px;width:100%;min-height:36px;padding:0 10px;border:1px solid transparent;border-radius:9px;background:none;text-align:left;font-weight:500;font-size:13.5px;color:var(--ink)}
@@ -306,7 +307,7 @@ button.stt{cursor:pointer}button.stt:hover{border-color:var(--accent)}
 .lp-alt{font-size:14px;color:var(--muted);margin-top:8px;display:flex;gap:14px;flex-wrap:wrap}.lp-alt b{color:var(--ink);font-weight:600}.lp-alt span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.lp-fv.ptl span{white-space:nowrap}
 .lp-ct{display:flex;flex-direction:column;gap:8px;min-width:0}
 .lp-chip{display:flex;gap:10px;align-items:center;border:1px solid var(--line);background:var(--card2);border-radius:11px;padding:8px 12px;min-width:0}
-.lp-chip a,.lp-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;color:var(--ink);text-decoration:none}
+.lp-chip a,.lp-chip span{overflow-wrap:anywhere;min-width:0;flex:1;color:var(--ink);text-decoration:none}
 .lp-chip a:hover{color:var(--accent2);text-decoration:underline}.lp-chip svg{flex:none;color:var(--muted)}
 .lp-tabs{display:flex;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:16px;overflow-x:auto;max-width:100%;scrollbar-width:thin}
 .lp-tabs button{border:0;background:none;padding:9px 14px;border-radius:9px;color:var(--muted);font-weight:500;white-space:nowrap;display:flex;gap:7px;align-items:center}
@@ -495,7 +496,8 @@ div.lp-err{background:var(--rd-bg);border:1px solid var(--rd-c);color:var(--rd-f
 
 
 /* ---- outcome pills + outcomes page ---- */
-.oc{display:inline-block;padding:5px 13px;border-radius:999px;font-weight:600;font-size:12.5px;line-height:1.25;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
+.oc{display:inline-block;padding:5px 13px;border-radius:14px;font-weight:600;font-size:12.5px;line-height:1.25;max-width:100%;overflow-wrap:anywhere;vertical-align:middle}
+.ocg .oc{display:block;padding:0;border-radius:0;font-size:inherit;font-weight:inherit;line-height:inherit;max-width:none;overflow:visible;vertical-align:baseline;background:none}.ocg .oc span{height:auto;min-height:38px;padding:8px 10px;line-height:1.3;overflow-wrap:anywhere}
 .oc.nc{background:#fff;color:#0F1722}.oc.na{background:#F5B83D;color:#2B1B00}.oc.vm{background:#8F98AC;color:#0B1220}.oc.bad{background:#5B6472;color:#fff}
 .oc.neg{background:#E5484D;color:#fff}.oc.neg2{background:#F4948F;color:#2B0A0A}.oc.may{background:#4C8DF6;color:#fff}.oc.pos{background:#2FBF71;color:#04210F}.oc.oth{background:#2A3B52;color:var(--ink)}
 .octiles{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}
@@ -505,6 +507,7 @@ div.lp-err{background:var(--rd-bg);border:1px solid var(--rd-c);color:var(--rd-f
 .pzo{margin:22px 0 10px;font-size:16px}.pzob{margin-bottom:8px;padding:0}.pzob summary{cursor:pointer;padding:14px 18px;font-weight:600;list-style:none}.pzob summary::-webkit-details-marker{display:none}.pzob summary::before{content:"“";color:var(--accent2);margin-right:2px}.pzob[open] summary{border-bottom:1px solid var(--line)}.pzob .pzl{padding:14px 18px 6px}
 .pzd{padding:0;margin-bottom:8px}.pzd summary{cursor:pointer;padding:16px 18px;font-weight:700;font-size:16px;list-style:none;display:flex;align-items:center;gap:10px}.pzd summary::-webkit-details-marker{display:none}.pzd summary::after{content:"+";margin-left:auto;font-size:20px;color:var(--accent2)}.pzd[open] summary::after{content:"–"}.pzd summary small{font-weight:500;color:var(--muted);font-size:12.5px}.pzd[open] summary{border-bottom:1px solid var(--line)}.pzmb{padding:12px 18px 6px}.pzm .pzs,.pzm .pzc{background:transparent;border:0;box-shadow:none;border-radius:0;padding:12px 0;margin:0;border-bottom:1px solid var(--line)}.pzm .pzs:last-child{border:0}.pzvs{padding:6px 18px}.pzv{padding:14px 0;border-bottom:1px solid var(--line)}.pzv:last-child{border:0}.pzw{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}.pzw i{font-style:normal;text-transform:none;letter-spacing:0;font-weight:500;margin-left:6px;color:var(--faint)}
 .pzr,.pzg{padding:9px 12px;border-radius:10px;line-height:1.5;margin-bottom:6px}.pzr{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35)}.pzg{background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.4)}.pzr span,.pzg span{display:inline-block;min-width:62px;margin-right:8px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}.pzr span{color:#f87171}.pzg span{color:#4ade80}
+.gg-how{margin:8px 0;color:var(--muted);font-size:13px}.gg-how summary{cursor:pointer;color:var(--ink)}.gg-steps{padding-left:18px;margin:8px 0;display:grid;gap:6px;color:var(--muted)}
 #apptbar{position:fixed;top:14px;right:14px;z-index:90;display:grid;gap:8px;max-width:min(420px,calc(100vw - 28px))}.apb{background:var(--card);border:1px solid var(--accent);border-radius:14px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.35);display:grid;gap:10px}.apb b{display:block}.apb small{color:var(--muted)}.apa{display:flex;gap:8px;flex-wrap:wrap}
 .octile{display:inline-flex;align-items:center;gap:8px;padding:5px 6px 5px 5px;border:1px solid var(--line);border-radius:999px;background:var(--card2);color:var(--ink);cursor:pointer;font:inherit}
 .octile b{font-size:13px;color:var(--ink2);padding-right:6px}
@@ -716,7 +719,7 @@ function applyCallToLead(l,c){
   l.lastCall=c.at;
   if(c.tech==="answered"&&l.stage===0)l.stage=1;
   if(c.sales==="meeting_booked"||c.sales==="presentation_booked")l.stage=Math.max(l.stage,2);
-  const m={meeting_booked:"hot",presentation_booked:"hot",sale_closed:"hot",interested:"warm",callback_requested:"warm",decision_maker_unavailable:"warm",not_interested:"cold",hard_no:"dead"};
+  const m={meeting_booked:"hot",presentation_booked:"hot",sale_closed:"hot",interested:"warm",callback_requested:"warm",decision_maker_unavailable:"warm",not_interested:"cold",has_website:"cold",hard_no:"dead"};
   if(c.sales&&m[c.sales])l.pot=m[c.sales];
   if(c.tech==="wrong_number"||c.tech==="invalid_number")l.pot="dead"}
 function addCall(o,at){
@@ -725,13 +728,13 @@ function addCall(o,at){
   if(c.sales==="callback_requested"){c.cbAt=o.cbAt||at+DAY;addTask({title:`Call back ${c.name}`,dept:"sales",owner:o.owner,due:c.cbAt,callId:c.id,leadId:o.leadId,kind:"callback",created:at})}
   S.calls.push(c);if(l){const s0=l.stage;applyCallToLead(l,c);if(!l.owner&&o.owner)l.owner=o.owner;if(Math.abs(Date.now()-at)<5000){autoFire('call',l,okeyOf(c));if(l.stage!==s0)autoFire('stage',l,l.stage)}}
   log("sales",`Call logged: ${c.name} · ${OUTL[c.sales||c.tech]}`,o.owner);return c}
-const OUT={interested:["Interested","gn","answered","interested"],sale_closed:["Sale closed","gn","answered","sale_closed"],not_interested:["Not interested","rd","answered","not_interested"],hard_no:["Hard no","rd","answered","hard_no"],no_answer:["No answer","am","no_answer",""],dm_unavailable:["Decision maker unavailable","am","answered","decision_maker_unavailable"],callback:["Call back","bl","answered","callback_requested"],meeting_booked:["Meeting booked","bl","answered","meeting_booked"],presentation_booked:["Presentation booked","bl","answered","presentation_booked"],wrong_number:["Wrong number","or","wrong_number",""],invalid_number:["Invalid number","or","invalid_number",""],voicemail:["Voicemail","gy","voicemail",""],busy:["Busy","vi","busy",""],contacted:["Conversation completed","tl","answered","contacted"]};
-const OGRP=[["Didn't reach them",["no_answer","voicemail","busy","wrong_number","invalid_number"]],["Follow up",["callback","dm_unavailable","contacted"]],["Positive",["interested","meeting_booked","presentation_booked","sale_closed"]],["Not interested",["not_interested","hard_no"]]];
+const OUT={interested:["Interested","gn","answered","interested"],sale_closed:["Sale closed","gn","answered","sale_closed"],not_interested:["Not interested","rd","answered","not_interested"],has_website:["Already has a website","rd","answered","has_website"],hard_no:["Hard no","rd","answered","hard_no"],no_answer:["No answer","am","no_answer",""],dm_unavailable:["Decision maker unavailable","am","answered","decision_maker_unavailable"],callback:["Call back","bl","answered","callback_requested"],meeting_booked:["Meeting booked","bl","answered","meeting_booked"],presentation_booked:["Presentation booked","bl","answered","presentation_booked"],wrong_number:["Wrong number","or","wrong_number",""],invalid_number:["Invalid number","or","invalid_number",""],voicemail:["Voicemail","gy","voicemail",""],busy:["Busy","vi","busy",""],contacted:["Conversation completed","tl","answered","contacted"]};
+const OGRP=[["Didn't reach them",["no_answer","voicemail","busy","wrong_number","invalid_number"]],["Follow up",["callback","dm_unavailable","contacted"]],["Positive",["interested","meeting_booked","presentation_booked","sale_closed"]],["Not interested",["not_interested","has_website","hard_no"]]];
 const INSTANT=["no_answer","voicemail","busy","wrong_number","invalid_number"];
 const okeyOf=c=>c.sales?({callback_requested:"callback",decision_maker_unavailable:"dm_unavailable"}[c.sales]||c.sales):c.tech;
 const PREVCOL={"No answer":"am","Invalid lead":"or","Not interested":"rd","Already has a website":"rd","Follow up":"bl","Interested":"gn","Maybe":"bl","Ready to book":"gn","Hard no":"rd","Decision maker not here":"am","Call me back":"bl","Voicemail":"gy","Busy":"vi"};
 function ochip(key){const o=OUT[key];if(o)return`<span class="st ${o[1]}"><i></i>${o[0]}</span>`;return key==="failed"?`<span class="st or"><i></i>Failed</span>`:`<span class="st tl"><i></i>${OUTL[key]||"Answered"}</span>`}
-const OUTL={wrong_number:"Wrong number",invalid_number:"Invalid number",contacted:"Conversation completed",answered:"Answered",no_answer:"No answer",busy:"Busy",voicemail:"Voicemail",failed:"Failed",interested:"Interested",not_interested:"Not interested",hard_no:"Hard no",callback_requested:"Call back",decision_maker_unavailable:"Decision maker unavailable",meeting_booked:"Meeting booked",presentation_booked:"Presentation booked",sale_closed:"Sale closed"};
+const OUTL={has_website:"Already has a website",wrong_number:"Wrong number",invalid_number:"Invalid number",contacted:"Conversation completed",answered:"Answered",no_answer:"No answer",busy:"Busy",voicemail:"Voicemail",failed:"Failed",interested:"Interested",not_interested:"Not interested",hard_no:"Hard no",callback_requested:"Call back",decision_maker_unavailable:"Decision maker unavailable",meeting_booked:"Meeting booked",presentation_booked:"Presentation booked",sale_closed:"Sale closed"};
 
 /* =============== charts =============== */
 function niceMax(v){if(v<=0)return 1000;const p=Math.pow(10,Math.floor(Math.log10(v))),f=v/p;return(f<=1?1:f<=2?2:f<=5?5:10)*p}
@@ -831,9 +834,9 @@ function callStats(R){const calls=S.calls.filter(own),cin=calls.filter(c=>inR(c.
 function callStrip(){const R=range(ui.period),k=callStats(R),pl=PERIODS.find(x=>x[0]===ui.period)[1];
   return kpiRow([["Calls made",k.made,pl],["Contacts reached",k.reached,"Picked up and spoke"],["No answers",k.na,"Still to try again"],["Call me back",k.cbOpen,"Open, all time"],["Booked",k.booked,"Meetings and presentations"]],"k5")}
 /* =============== lead filters (use the saved call records) =============== */
-const FOUT=[["never","Never called"],["answered","Answered"],["no_answer","No answer"],["busy","Busy"],["voicemail","Voicemail"],["callback","Call back requested"],["interested","Interested"],["not_interested","Not interested"],["hard_no","Hard no"],["dm_unavailable","Decision maker unavailable"],["wrong_number","Wrong number"],["invalid_number","Invalid number"],["meeting_booked","Meeting booked"],["presentation_booked","Presentation booked"],["sale_closed","Sale closed"],["failed","Failed call"]];
+const FOUT=[["never","Never called"],["answered","Answered"],["no_answer","No answer"],["busy","Busy"],["voicemail","Voicemail"],["callback","Call back requested"],["interested","Interested"],["not_interested","Not interested"],["has_website","Already has a website"],["hard_no","Hard no"],["dm_unavailable","Decision maker unavailable"],["wrong_number","Wrong number"],["invalid_number","Invalid number"],["meeting_booked","Meeting booked"],["presentation_booked","Presentation booked"],["sale_closed","Sale closed"],["failed","Failed call"]];
 const FLAB=Object.fromEntries(FOUT);
-const LEG={"No answer":["no_answer"],"Invalid lead":["invalid_number"],"Not interested":["answered","not_interested"],"Already has a website":["answered"],"Follow up":["answered","callback"],"Interested":["answered","interested"],"Maybe":["answered"],"Ready to book":["answered","interested"],"Hard no":["answered","hard_no"],"Decision maker not here":["answered","dm_unavailable"],"Call me back":["answered","callback"],"Voicemail":["voicemail"],"Busy":["busy"]};
+const LEG={"No answer":["no_answer"],"Invalid lead":["invalid_number"],"Not interested":["answered","not_interested"],"Already has a website":["answered","has_website"],"Follow up":["answered","callback"],"Interested":["answered","interested"],"Maybe":["answered"],"Ready to book":["answered","interested"],"Hard no":["answered","hard_no"],"Decision maker not here":["answered","dm_unavailable"],"Call me back":["answered","callback"],"Voicemail":["voicemail"],"Busy":["busy"]};
 const mkF=()=>({inc:[],exc:[],mode:"latest",legacy:true,when:"any",from:"",to:"",att:"any",emp:"All",niche:[],city:"",pc:""});
 const WHENL={any:"Any time",today:"Today",yesterday:"Yesterday",week:"This week",month:"This month",custom:"Custom range"};
 const callKeys=c=>{const k=[c.tech];if(c.sales)k.push(okeyOf(c));return k};
@@ -1155,13 +1158,13 @@ function lpSaveEdit(f,d){const l=S.leads.find(x=>x.id===f.dataset.id);if(!l)retu
   if(ch.length)hlog(l,"edit","Details updated",ch.join(", "));
   save();closeModal();render();toast("Lead saved.")}
 function lpNoteModal(){const l=curLead();modal(`<h2>Add a note</h2><p class="sub" style="color:var(--muted)">${esc(l.name)}</p><form data-form="lnote" data-id="${l.id}"><textarea class="fi" name="text" rows="4" required autofocus placeholder="What should the team know?"></textarea><label class="tk2"><input type="checkbox" name="pin"> Pin as important</label><label class="lab">Written by</label>${OWN(lpWho(l)==="Team"?null:lpWho(l))}<div class="acts"><button type="button" class="btn" data-act="mclose">Cancel</button><button class="btn pri" type="submit">Save note</button></div></form>`)}
-function lpMailModal(){const l=curLead();modal(`<h2>Send email</h2><p class="sub" style="color:var(--muted)">${esc(l.name)}${lpName(l)?" · "+esc(lpName(l)):""}</p><form data-form="lemail" data-id="${l.id}" novalidate><div class="lp-err" id="lperr" role="alert" hidden></div><label class="lab" for="em-to">To</label><input class="fi" id="em-to" name="to" type="email" value="${esc(l.email||"")}" placeholder="name@business.co.uk"><label class="lab" for="em-tpl">Template</label><select class="fi" id="em-tpl" data-tx="pick"><option value="">Write from scratch</option>${S.tpls.filter(t=>t.kind==="email").map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join("")}</select><div class="tx-warn" id="txmiss"></div><label class="lab" for="em-sub">Subject</label><input class="fi" id="em-sub" name="subject"><label class="lab" for="em-body">Message</label><textarea class="fi" id="em-body" name="body" rows="6"></textarea><p class="cn" style="margin-top:8px">This preview can't send mail itself. Open it in your email app, then save it to the timeline. The real build sends from a connected mailbox.</p><div class="acts"><button type="button" class="btn" data-act="mclose">Cancel</button><button type="button" class="btn" data-act="lpmailto">Open in email app</button><button class="btn pri" type="submit">Save to timeline</button></div></form>`)}
+function lpMailModal(){const l=curLead();modal(`<h2>Send email</h2><p class="sub" style="color:var(--muted)">${esc(l.name)}${lpName(l)?" · "+esc(lpName(l)):""}</p><form data-form="lemail" data-id="${l.id}" novalidate><div class="lp-err" id="lperr" role="alert" hidden></div><label class="lab" for="em-to">To</label><input class="fi" id="em-to" name="to" type="email" value="${esc(l.email||"")}" placeholder="name@business.co.uk"><label class="lab" for="em-tpl">Template</label><select class="fi" id="em-tpl" data-tx="pick"><option value="">Write from scratch</option>${S.tpls.filter(t=>t.kind==="email").map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join("")}</select><div class="tx-warn" id="txmiss"></div><label class="lab" for="em-sub">Subject</label><input class="fi" id="em-sub" name="subject"><label class="lab" for="em-body">Message</label><textarea class="fi" id="em-body" name="body" rows="6"></textarea><p class="cn" style="margin-top:8px">${ggOn()?"Sends from "+esc(GG.mail)+" and saves to the timeline.":"Open it in your email app, then save it to the timeline. Connect Google in Settings to send from here."}</p><div class="acts"><button type="button" class="btn" data-act="mclose">Cancel</button><button type="button" class="btn" data-act="lpmailto">Open in email app</button>${ggOn()?`<button type="button" class="btn" data-act="lpgsend">Send with Gmail</button><button class="btn" type="submit">Save without sending</button>`:`<button class="btn pri" type="submit">Save to timeline</button>`}</div></form>`)}
 const dtLocal=ms=>{const d=new Date(ms),p=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+"T"+p(d.getHours())+":"+p(d.getMinutes())};
 function taskEditModal(id){const t=S.tasks.find(x=>x.id===id);if(!t)return;const l=t.leadId?S.leads.find(x=>x.id===t.leadId):null,k=lpKind(t);
-  modal(`<h2>Edit ${["meeting","presentation"].includes(k)?"booking":"task"}</h2>${l?`<p class="sub" style="color:var(--muted)">Linked to ${esc(l.name)}</p>`:""}<form data-form="tedit" data-id="${t.id}"><div class="two"><div><label class="lab" for="te-k">Type</label><select class="fi" id="te-k" name="kind">${Object.entries({task:"Task",followup:"Follow-up call",callback:"Call back",meeting:"Meeting",presentation:"Presentation"}).map(([a,b])=>`<option value="${a}" ${a===k?"selected":""}>${b}</option>`).join("")}</select></div><div><label class="lab" for="te-d">Date and time</label><input class="fi" id="te-d" name="due" type="datetime-local" value="${dtLocal(t.due)}" required></div></div><label class="lab" for="te-t">Title</label><input class="fi" id="te-t" name="title" required value="${esc(t.title)}" autocomplete="off"><label class="lab" for="te-m">Google Meet link <small style="color:var(--muted)">(optional)</small></label><input class="fi" id="te-m" name="meet" type="url" placeholder="https://meet.google.com/abc-defg-hij" value="${esc(t.meet||"")}" autocomplete="off"><label class="lab">Owner</label>${OWN(t.owner||null)}<div class="acts"><button type="button" class="btn ghost" data-act="tdel" data-v="${t.id}" style="margin-right:auto">Delete</button><button type="button" class="btn" data-act="mclose">Cancel</button><button class="btn pri" type="submit">Save changes</button></div></form>`)}
+  modal(`<h2>Edit ${["meeting","presentation"].includes(k)?"booking":"task"}</h2>${l?`<p class="sub" style="color:var(--muted)">Linked to ${esc(l.name)}</p>`:""}<form data-form="tedit" data-id="${t.id}"><div class="two"><div><label class="lab" for="te-k">Type</label><select class="fi" id="te-k" name="kind">${Object.entries({task:"Task",followup:"Follow-up call",callback:"Call back",meeting:"Meeting",presentation:"Presentation"}).map(([a,b])=>`<option value="${a}" ${a===k?"selected":""}>${b}</option>`).join("")}</select></div><div><label class="lab" for="te-d">Date and time</label><input class="fi" id="te-d" name="due" type="datetime-local" value="${dtLocal(t.due)}" required></div></div><label class="lab" for="te-t">Title</label><input class="fi" id="te-t" name="title" required value="${esc(t.title)}" autocomplete="off"><label class="lab" for="te-m">Google Meet link <small style="color:var(--muted)">(optional)</small></label><input class="fi" id="te-m" name="meet" type="url" placeholder="https://meet.google.com/abc-defg-hij" value="${esc(t.meet||"")}" autocomplete="off"><label class="lab">Owner</label>${OWN(t.owner||null)}${["meeting","presentation"].includes(k)?ggBox(l,t):""}<div class="acts"><button type="button" class="btn ghost" data-act="tdel" data-v="${t.id}" style="margin-right:auto">Delete</button><button type="button" class="btn" data-act="mclose">Cancel</button><button class="btn pri" type="submit">Save changes</button></div></form>`)}
 function lpTaskModal(kind){const l=curLead(),k=kind||"task",due={task:toDate(Date.now())+"T17:00",followup:toDate(Date.now()+DAY)+"T10:00",meeting:toDate(Date.now()+2*DAY)+"T10:00",presentation:toDate(Date.now()+2*DAY)+"T10:00"}[k];
   const def={followup:"Follow up with "+l.name,meeting:"Meeting with "+l.name,presentation:"Presentation for "+l.name,task:""}[k];
-  modal(`<h2>Create task</h2><p class="sub" style="color:var(--muted)">Linked to ${esc(l.name)}</p><form data-form="ltask" data-id="${l.id}"><div class="two"><div><label class="lab" for="lt-k">Type</label><select class="fi" id="lt-k" name="kind">${Object.entries({task:"Task",followup:"Follow-up call",meeting:"Meeting",presentation:"Presentation"}).map(([a,b])=>`<option value="${a}" ${a===k?"selected":""}>${b}</option>`).join("")}</select></div><div><label class="lab" for="lt-d">Due</label><input class="fi" id="lt-d" name="due" type="datetime-local" value="${due}" required></div></div><label class="lab" for="lt-t">What needs doing</label><input class="fi" id="lt-t" name="title" required value="${esc(def)}" autocomplete="off"><label class="lab" for="lt-m">Google Meet link <small style="color:var(--muted)">(optional)</small></label><input class="fi" id="lt-m" name="meet" type="url" placeholder="https://meet.google.com/abc-defg-hij" autocomplete="off"><label class="lab">Owner</label>${OWN(l.owner||null)}<label class="tk2" style="margin-top:12px"><input type="checkbox" name="logcall" checked> If it's a meeting or presentation, also log it as a booked call</label><div class="acts"><button type="button" class="btn" data-act="mclose">Cancel</button><button class="btn pri" type="submit">Save</button></div></form>`)}
+  modal(`<h2>Create task</h2><p class="sub" style="color:var(--muted)">Linked to ${esc(l.name)}</p><form data-form="ltask" data-id="${l.id}"><div class="two"><div><label class="lab" for="lt-k">Type</label><select class="fi" id="lt-k" name="kind">${Object.entries({task:"Task",followup:"Follow-up call",meeting:"Meeting",presentation:"Presentation"}).map(([a,b])=>`<option value="${a}" ${a===k?"selected":""}>${b}</option>`).join("")}</select></div><div><label class="lab" for="lt-d">Due</label><input class="fi" id="lt-d" name="due" type="datetime-local" value="${due}" required></div></div><label class="lab" for="lt-t">What needs doing</label><input class="fi" id="lt-t" name="title" required value="${esc(def)}" autocomplete="off"><label class="lab" for="lt-m">Google Meet link <small style="color:var(--muted)">(optional)</small></label><input class="fi" id="lt-m" name="meet" type="url" placeholder="https://meet.google.com/abc-defg-hij" autocomplete="off"><label class="lab">Owner</label>${OWN(l.owner||null)}<label class="tk2" style="margin-top:12px"><input type="checkbox" name="logcall" checked> If it's a meeting or presentation, also log it as a booked call</label>${ggBox(l)}<div class="acts"><button type="button" class="btn" data-act="mclose">Cancel</button><button class="btn pri" type="submit">Save</button></div></form>`)}
 function lpHistModal(t){const l=curLead(),sms=t==="sms";modal(`<h2>${sms?"Text message":"Log a meeting"}</h2><p class="sub" style="color:var(--muted)">${esc(l.name)}</p><form data-form="lhist" data-id="${l.id}" data-t="${t}"><label class="lab" for="lh-w">When</label><input class="fi" id="lh-w" name="when" type="datetime-local" value="${toDate(Date.now())}T${new Date().toTimeString().slice(0,5)}" required>${sms?`<label class="lab" for="lh-tp">Template</label><select class="fi" id="lh-tp" data-tx="pick"><option value="">Write from scratch</option>${S.tpls.filter(t=>t.kind==="sms").map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join("")}</select><div class="tx-warn" id="txmiss"></div>`:""}<label class="lab" for="lh-t">${sms?"Message":"What was discussed"}</label><textarea class="fi" id="lh-t" name="text" rows="4" required></textarea>${sms?`<span class="tx-cnt" id="txsms">0 characters</span><p class="cn" style="margin-top:8px">This preview can't send texts. Copy it, send it from your phone, then save it here so it lands on the timeline.</p>`:""}<div class="acts"><button type="button" class="btn" data-act="mclose">Cancel</button>${sms?`<button type="button" class="btn" data-act="txcopy">Copy text</button>`:""}<button class="btn pri" type="submit">${sms?"Save to timeline":"Save"}</button></div></form>`)}
 function lpContactModal(id){const l=curLead(),c=id?S.contacts.find(x=>x.id===id):{};const f=(k,lab,t)=>`<div><label class="lab" for="ct-${k}">${lab}</label><input class="fi" id="ct-${k}" name="${k}" value="${esc(c[k]||"")}" ${t||""} autocomplete="off"></div>`;
   modal(`<h2>${id?"Edit contact":"Add a contact"}</h2><p class="sub" style="color:var(--muted)">Another person at ${esc(l.name)}</p><form data-form="contact" data-id="${id||""}" novalidate><div class="lp-err" id="lperr" role="alert" hidden></div><div class="two">${f("first","First name")}${f("last","Last name")}</div>${f("title","Job title")}<div class="two">${f("email","Email",'type="email"')}${f("email2","Alternative email",'type="email"')}</div><div class="two">${f("phone","Telephone",'type="tel"')}${f("mobile","Mobile",'type="tel"')}</div><label class="lab" for="ct-pref">Contact preference</label><input class="fi" id="ct-pref" name="pref" value="${esc(c.pref||"")}" placeholder="e.g. Email only"><div class="acts"><button type="button" class="btn" data-act="mclose">Cancel</button><button class="btn pri" type="submit">${id?"Save contact":"Add contact"}</button></div></form>`)}
@@ -1183,6 +1186,10 @@ function lpClick(a,v,el,e){const l=curLead();switch(a){
   case"lpedit":ui.pop=null;render();lpEditPanel(l,v);return true;
   case"lpnote":ui.pop=null;render();lpNoteModal();return true;
   case"lpmail":ui.pop=null;render();lpMailModal();return true;
+  case"lpgsend":{const f=document.querySelector("[data-form=lemail]"),to=f.to.value.trim(),sub=f.subject.value.trim(),body=f.body.value.trim(),ll=l;
+    if(!EMAILRE.test(to)){lpErr("Add a valid email address first.");return true}if(!sub){lpErr("Add a subject line.");return true}if(!body){lpErr("The message is empty.");return true}
+    const b=document.querySelector("[data-act=lpgsend]");if(b){b.disabled=true;b.textContent="Sending..."}
+    ggSend(to,sub,body).then(()=>{hlog(ll,"email","Email sent: "+sub,"To "+to+". "+body.slice(0,400));save();closeModal();render();toast("Sent from "+GG.mail+".")}).catch(e=>{if(b){b.disabled=false;b.textContent="Send with Gmail"}lpErr(e.message)});return true}
   case"lpmailto":{const f=document.querySelector("[data-form=lemail]"),to=f.to.value.trim();if(!EMAILRE.test(to)){lpErr("Add a valid email address to open your email app.");return true}
     const a2=document.createElement("a");a2.href="mailto:"+encodeURIComponent(to).replace(/%40/g,"@")+"?subject="+encodeURIComponent(f.subject.value)+"&body="+encodeURIComponent(f.body.value);document.body.appendChild(a2);a2.click();a2.remove();return true}
   case"lptask":ui.pop=null;render();lpTaskModal(v);return true;
@@ -1235,17 +1242,21 @@ function lpSubmit(f,d){const t=f.dataset.form,l=curLead();switch(t){
     S.deals.push({id:uid(),leadId:ll.id,title:d.title.trim(),value:v,stage:+d.stage||0,close:d.close?+new Date(d.close+"T12:00"):0,status:"open",at:Date.now()});save();closeModal();render();toast("Deal added.");return true}
   case"tedit":{const t=S.tasks.find(x=>x.id===f.dataset.id),due=+new Date(d.due);if(!t)return true;if(!String(d.title||"").trim()){toast("Add a title.");return true}if(isNaN(due)){toast("Pick a date and time.");return true}
     const mt=normUrl(String(d.meet||"").trim());if(mt&&!urlOk(mt)){toast("That meeting link doesn't look right.");return true}
-    const moved=due!==t.due,ll=t.leadId?S.leads.find(x=>x.id===t.leadId):null;t.meet=mt;
+    const oldTitle=t.title,moved=due!==t.due,ll=t.leadId?S.leads.find(x=>x.id===t.leadId):null;t.meet=mt;
     t.title=String(d.title).trim();t.due=due;t.kind=d.kind;if(d.owner)t.owner=d.owner;
     if(t.callId){const c=S.calls.find(x=>x.id===t.callId);if(c){if(c.apptAt!=null)c.apptAt=due;if(c.sales==="callback_requested"){c.cbAt=due}}}
     if(ll&&moved)hlog(ll,"task","Rescheduled: "+t.title,"Now "+fmtD(due)+" at "+tshort(due));
     log("sales","Changed: "+t.title+(moved?" · now "+fmtD(due)+" "+tshort(due):""),t.owner);
+    if(ggOn()&&ggMine(t)){if(moved||oldTitle!==t.title)ggUpdate(t)}
+    else if(ggOn()&&!t.gev&&d.gcr&&!mt&&["meeting","presentation"].includes(d.kind))ggBook(t,!!d.ginv);
     save();closeModal();render();toast("Saved.");return true}
   case"ltask":{const ll=S.leads.find(x=>x.id===f.dataset.id),due=+new Date(d.due);if(!d.title.trim()){toast("Say what needs doing.");return true}if(isNaN(due)){toast("Pick a due date and time.");return true}
     const mt=normUrl(String(d.meet||"").trim());if(mt&&!urlOk(mt)){toast("That meeting link doesn't look right.");return true}
     const own1=d.owner||ll.owner||S.reps[0],bk=(d.kind==="meeting"||d.kind==="presentation")&&d.logcall;let c=null;
     if(bk){c=addCall({leadId:ll.id,tech:"answered",sales:d.kind==="meeting"?"meeting_booked":"presentation_booked",owner:own1,note:"Booked for "+fmtD(due)+" at "+tshort(due)+". "+d.title.trim()},Date.now());c.apptAt=due}
-    addTask(Object.assign({title:d.title.trim(),dept:"sales",owner:own1,due,leadId:ll.id,kind:d.kind,created:Date.now()},c?{callId:c.id}:{},mt?{meet:mt}:{}));save();closeModal();render();toast(c?"Booked, and logged on the lead.":"Task created and linked to this lead.");return true}
+    addTask(Object.assign({title:d.title.trim(),dept:"sales",owner:own1,due,leadId:ll.id,kind:d.kind,created:Date.now()},c?{callId:c.id}:{},mt?{meet:mt}:{}));const tk=S.tasks[S.tasks.length-1];
+    if(ggOn()&&d.gcr&&!mt&&["meeting","presentation"].includes(d.kind))ggBook(tk,!!d.ginv);
+    save();closeModal();render();toast(c?"Booked, and logged on the lead.":"Task created and linked to this lead.");return true}
   case"lhist":{const ll=S.leads.find(x=>x.id===f.dataset.id),at=+new Date(d.when);if(isNaN(at)){toast("Pick a date and time.");return true}
     hlog(ll,f.dataset.t,f.dataset.t==="sms"?"SMS logged":"Meeting logged",String(d.text).trim(),at);save();closeModal();render();toast("Saved to the timeline.");return true}
   case"lemail":{const to=String(d.to||"").trim();if(to&&!EMAILRE.test(to)){lpErr("That doesn't look like an email address.");return true}
@@ -1304,7 +1315,7 @@ window.addEventListener("resize",()=>npHide());
 document.addEventListener("scroll",()=>{if(npOpen())npHide()},true);
 
 /* =============== templates, automations and outbox =============== */
-const TXF=[["first_name","First name"],["contact_name","Contact name"],["business_name","Business name"],["niche","Niche"],["town","Town"],["website","Website"],["phone","Phone"],["owner","Lead owner"],["sender","Your name"],["company","Your company"],["meeting_time","Meeting time"]];
+const TXF=[["first_name","First name"],["contact_name","Contact name"],["business_name","Business name"],["niche","Niche"],["town","Town"],["website","Website"],["phone","Phone"],["owner","Lead owner"],["sender","Your name"],["company","Your company"],["meeting_time","Meeting time"],["meet_link","Meet link"]];
 const TXEX={id:"example",name:"Brightline Plumbing",first:"Sam",last:"Taylor",category:"plumber",location:"Croydon",website:"https://brightlineplumbing.co.uk",phone:"020 7946 0100",owner:""};
 const TXDELAY=[[0,"Straight away"],[1,"1 hour"],[4,"4 hours"],[24,"1 day"],[48,"2 days"],[72,"3 days"],[168,"7 days"]];
 const TXTRIG=["no_answer","voicemail","busy","callback","dm_unavailable","interested","meeting_booked","presentation_booked","not_interested","hard_no","wrong_number","sale_closed"];
@@ -1316,7 +1327,7 @@ const txMob=v=>/^(\+?44|0)7\d{9}$/.test(String(v||"").replace(/[^\d+]/g,""));
 function txVals(l,ctx){ctx=ctx||{};l=l||{};const pj=ST.pjs.find(p=>p.id===ST.cur);
   const nx=ctx.meeting||(l.id&&l.id!=="example"?(lpTaskList(l).filter(t=>!t.done&&["meeting","presentation"].includes(lpKind(t))).sort((a,b)=>a.due-b.due)[0]||{}).due:0);
   return{first_name:l.first||"",contact_name:lpName(l)||"",business_name:l.name||"",niche:l.category||"",town:l.id?cityOf(l)||"":"",website:String(l.website||"").replace(/^https?:\/\//,""),phone:l.phone||"",owner:l.owner||"",
-   sender:ctx.sender||(ui.person!=="Team"?ui.person:(l.owner||"")),company:pj?pj.name:"",meeting_time:nx?fmtD(nx)+" at "+tshort(nx):""}}
+   sender:ctx.sender||(ui.person!=="Team"?ui.person:(l.owner||"")),company:pj?pj.name:"",meeting_time:nx?fmtD(nx)+" at "+tshort(nx):"",meet_link:ctx.meetLink||(l.id&&l.id!=="example"?(lpTaskList(l).filter(t=>!t.done&&["meeting","presentation"].includes(lpKind(t))).sort((a,b)=>a.due-b.due)[0]||{}).meet||"":"")}}
 function txMerge(text,l,ctx){const v=txVals(l,ctx),missing=[];
   const out=String(text||"").replace(/\{\{\s*(\w+)\s*\}\}/g,(m,k)=>{if(!(k in v)){if(!missing.includes(k))missing.push(k);return m}const x=v[k];if(!x){if(k==="first_name"||k==="contact_name")return"there";if(!missing.includes(k))missing.push(k);return""}return x});
   return{text:out,missing}}
@@ -1396,7 +1407,7 @@ function txReview(id){const o=S.outbox.find(x=>x.id===id);if(!o)return;const l=S
   ${o.kind==="email"?`<label class="lab" for="ob-s">Subject</label><input class="fi" id="ob-s" name="subject" value="${esc(o.subject)}">`:""}
   <label class="lab" for="ob-b">Message</label><textarea class="fi" id="ob-b" name="body" rows="7">${esc(o.body)}</textarea>${o.missing&&o.missing.length?`<div class="tx-warn" style="margin-top:6px">${esc(txMissTxt(o.missing))}. Fill it in before sending.</div>`:""}
   <p class="cn" style="margin-top:8px">${o.kind==="email"?"Open it in your email app and send it from there, then mark it sent.":"Copy the text and send it from your phone, then mark it sent."}</p>
-  <div class="acts"><button type="button" class="btn" data-act="mclose">Cancel</button>${o.kind==="email"?`<button type="button" class="btn" data-act="txmailto" data-v="${o.id}">Open in email app</button>`:`<button type="button" class="btn" data-act="txcopy">Copy text</button>`}<button class="btn pri" type="submit">Mark as sent</button></div></form>`)}
+  <div class="acts"><button type="button" class="btn" data-act="mclose">Cancel</button>${o.kind==="email"?`<button type="button" class="btn" data-act="txmailto" data-v="${o.id}">Open in email app</button>${ggOn()?`<button type="button" class="btn pri" data-act="txgsend" data-v="${o.id}">Send with Gmail</button>`:""}`:`<button type="button" class="btn" data-act="txcopy">Copy text</button>`}<button class="btn pri" type="submit">Mark as sent</button></div></form>`)}
 /* ---- template picker inside the lead's Send email and Text modals ---- */
 function txPick(sel){const l=curLead(),t=S.tpls.find(x=>x.id===sel.value),f=sel.closest("form");if(!l||!f)return;const m=f.querySelector("#txmiss");
   if(!t){if(m)m.textContent="";return}
@@ -1427,6 +1438,10 @@ function txClick(a,v,el,e){switch(a){
   case"obsend":txReview(v);return true;
   case"obskip":{const o=S.outbox.find(x=>x.id===v);if(o){o.status="skipped";o.reason="Cancelled by you";const l=S.leads.find(x=>x.id===o.leadId);if(l)hlog(l,"status","Scheduled message cancelled",o.tplName);save();render()}return true}
   case"txcopy":{const f=document.querySelector("[data-form=txsend],[data-form=lhist]"),b=f&&f.querySelector("[name=body],[name=text]");if(b){try{navigator.clipboard.writeText(b.value).then(()=>toast("Text copied."),()=>toast("Couldn't copy."))}catch(x){toast("Couldn't copy.")}}return true}
+  case"txgsend":{const f=document.querySelector("[data-form=txsend]"),o=S.outbox.find(x=>x.id===v);if(!f||!o)return true;const body=f.body.value.trim(),sub=f.subject?f.subject.value.trim():"";
+    if(!EMAILRE.test(o.to||"")){lpErr("This lead has no valid email address.");return true}if(!sub){lpErr("Add a subject line.");return true}if(!body){lpErr("The message is empty.");return true}
+    const b=document.querySelector("[data-act=txgsend]");if(b){b.disabled=true;b.textContent="Sending..."}
+    ggSend(o.to,sub,body).then(()=>{o.body=body;o.subject=sub;o.status="sent";o.sentAt=Date.now();o.missing=[];const l=S.leads.find(x=>x.id===o.leadId);if(l)hlog(l,"email","Email sent: "+sub,"To "+o.to+". "+body.slice(0,400));save();closeModal();render();toast("Sent from "+GG.mail+".")}).catch(e=>{if(b){b.disabled=false;b.textContent="Send with Gmail"}lpErr(e.message)});return true}
   case"txmailto":{const f=document.querySelector("[data-form=txsend]"),o=S.outbox.find(x=>x.id===v);if(!f||!o)return true;const a2=document.createElement("a");a2.href="mailto:"+encodeURIComponent(o.to).replace(/%40/g,"@")+"?subject="+encodeURIComponent(f.subject.value)+"&body="+encodeURIComponent(f.body.value);document.body.appendChild(a2);a2.click();a2.remove();return true}
   }return false}
 function txDo(v){const m=v.match(/^(deltpl|delrule):(.+)$/);if(!m)return false;
@@ -1512,11 +1527,11 @@ function trange(t){const n=new Date(),y=n.getFullYear(),m=n.getMonth(),d=n.getDa
   return{a,b,lab,name:(TPER.find(x=>x[0]===t.per)||[0,""])[1],ok:!(isFinite(a)&&isFinite(b)&&b<=a)}}
 const pct=(n,d)=>d?(n/d*100).toFixed(1)+"%":"—";
 const TECHC={answered:"#14C6B5",no_answer:"#F59E0B",busy:"#A78BFA",voicemail:"#94A3B8",failed:"#FB923C",other:"#64748B"};
-const SALC={interested:"#22C55E",not_interested:"#EF4444",hard_no:"#B91C1C",callback:"#3B82F6",dm_unavailable:"#FBBF24",meeting_booked:"#2DD4BF",presentation_booked:"#60A5FA",sale_closed:"#16A34A"};
+const SALC={interested:"#22C55E",not_interested:"#EF4444",has_website:"#F97316",hard_no:"#B91C1C",callback:"#3B82F6",dm_unavailable:"#FBBF24",meeting_booked:"#2DD4BF",presentation_booked:"#60A5FA",sale_closed:"#16A34A"};
 function mx(calls){const M={made:calls.length,uniq:new Set(calls.map(c=>c.leadId||c.name)).size,tech:{},sal:{}};
   calls.forEach(c=>{M.tech[c.tech]=(M.tech[c.tech]||0)+1;if(c.sales){const k=okeyOf(c);M.sal[k]=(M.sal[k]||0)+1}});
   const T=k=>M.tech[k]||0,Sa=k=>M.sal[k]||0;
-  Object.assign(M,{ans:T("answered"),no:T("no_answer"),busy:T("busy"),vm:T("voicemail"),fail:T("failed"),bad:T("wrong_number")+T("invalid_number"),int:Sa("interested"),ni:Sa("not_interested"),hn:Sa("hard_no"),cb:Sa("callback"),dm:Sa("dm_unavailable"),meet:Sa("meeting_booked"),pres:Sa("presentation_booked"),won:Sa("sale_closed")});
+  Object.assign(M,{ans:T("answered"),no:T("no_answer"),busy:T("busy"),vm:T("voicemail"),fail:T("failed"),bad:T("wrong_number")+T("invalid_number"),int:Sa("interested"),ni:Sa("not_interested"),hw:Sa("has_website"),hn:Sa("hard_no"),cb:Sa("callback"),dm:Sa("dm_unavailable"),meet:Sa("meeting_booked"),pres:Sa("presentation_booked"),won:Sa("sale_closed")});
   M.pos=M.int+M.meet+M.pres+M.won;M.book=M.meet+M.pres;return M}
 function tmPeople(){return ui.tm.emps.length?S.reps.filter(r=>ui.tm.emps.includes(r)):S.reps}
 function tmCalls(R,people){return S.calls.filter(c=>c.at>=R.a&&c.at<R.b&&people.includes(c.owner))}
@@ -1546,12 +1561,12 @@ PAGES.team=function(){
    <div class="showing"><b>${esc(R.lab)}</b>${esc(who)}</div></div>
    ${R.ok?"":`<p class="cn" style="color:var(--bad-t);margin:8px 2px">The end date is before the start date, so nothing matches.</p>`}`;
   const call=`<div class="tgrp">Call activity</div><div class="tls c4">${tile("Total calls made",M.made,"Every call attempt counts","all")}${tile("Unique businesses contacted",M.uniq,"Each business once, however many calls","all")}${tile("Calls answered",M.ans,"","tech:answered")}${tile("No answers",M.no,"","tech:no_answer")}${tile("Busy",M.busy,"","tech:busy")}${tile("Voicemails",M.vm,"","tech:voicemail")}${tile("Failed calls",M.fail,"","tech:failed")}${tile("Wrong / invalid number",M.bad,"","tech:wrong_number")}</div>
-   <div class="tgrp">Sales outcomes</div><div class="tls c4">${tile("Interested",M.int,"","sal:interested")}${tile("Not interested",M.ni,"","sal:not_interested")}${tile("Hard no",M.hn,"","sal:hard_no")}${tile("Callback requested",M.cb,"","sal:callback")}${tile("Decision maker unavailable",M.dm,"","sal:dm_unavailable")}${tile("Meetings booked",M.meet,"","sal:meeting_booked")}${tile("Presentations booked",M.pres,"","sal:presentation_booked")}${tile("Sales closed",M.won,"","sal:sale_closed")}</div>
+   <div class="tgrp">Sales outcomes</div><div class="tls c4">${tile("Interested",M.int,"","sal:interested")}${tile("Not interested",M.ni,"","sal:not_interested")}${tile("Already has a website",M.hw,"","sal:has_website")}${tile("Hard no",M.hn,"","sal:hard_no")}${tile("Callback requested",M.cb,"","sal:callback")}${tile("Decision maker unavailable",M.dm,"","sal:dm_unavailable")}${tile("Meetings booked",M.meet,"","sal:meeting_booked")}${tile("Presentations booked",M.pres,"","sal:presentation_booked")}${tile("Sales closed",M.won,"","sal:sale_closed")}</div>
    <div class="tgrp">Performance</div><div class="tls">${tile("Answer rate",pct(M.ans,M.made),"Answered ÷ calls made")}${tile("Interest rate",pct(M.pos,M.ans),"Positive outcomes ÷ answered")}${tile("Appointment conversion",pct(M.book,M.ans),"Meetings + presentations ÷ answered")}${tile("Sales conversion",pct(M.won,M.ans),"Sales closed ÷ answered")}${tile("Total revenue",gbp(rev),sold+" sale"+(sold===1?"":"s")+" recorded")}${tile("Avg attempts per lead",M.uniq?(M.made/M.uniq).toFixed(1):"—","Calls ÷ unique businesses")}</div>
    <details class="how"><summary>How each number is calculated</summary><ul><li><b>Total calls made</b> counts every saved call attempt whose time falls in the period. Calling one business three times is three calls.</li><li><b>Unique businesses contacted</b> counts each business once, however many times it was called in the period.</li><li><b>Answered, No answer, Busy, Voicemail, Failed</b> are the technical result of the call. An answered call is not automatically an interested one.</li><li><b>Interested, Not interested, Hard no, Callback, Decision maker unavailable, Meeting, Presentation, Sale closed</b> are the sales outcome the rep chose when they logged the call.</li><li><b>Answer rate</b> = Answered ÷ Total calls made.</li><li><b>Interest rate</b> = (Interested + Meeting booked + Presentation booked + Sale closed) ÷ Answered.</li><li><b>Appointment conversion</b> = (Meetings + Presentations booked) ÷ Answered.</li><li><b>Sales conversion</b> = Sales closed ÷ Answered.</li><li><b>Average attempts per lead</b> = Total calls made ÷ Unique businesses contacted.</li><li><b>Revenue</b> = paid sales whose payment date falls in the period.</li><li>Outcomes that came in with the imported Zoho leads are not counted here. They are not saved calls and have no time, so only calls logged in this CRM appear. Every call here was logged by hand: no durations or automatic answer detection are recorded.</li></ul></details>`;
   const ONE=!calls.length;
   const techParts=[["answered",M.ans],["no_answer",M.no],["busy",M.busy],["voicemail",M.vm],["failed",M.fail],["other",M.bad]];const TL={answered:"Answered",no_answer:"No answer",busy:"Busy",voicemail:"Voicemail",failed:"Failed",other:"Wrong / invalid number"};
-  const SL=[["interested","Interested"],["not_interested","Not interested"],["hard_no","Hard no"],["callback","Callback requested"],["dm_unavailable","Decision maker unavailable"],["meeting_booked","Meeting booked"],["presentation_booked","Presentation booked"],["sale_closed","Sale closed"]];const smax=Math.max(1,...SL.map(([k])=>M.sal[k]||0));
+  const SL=[["interested","Interested"],["not_interested","Not interested"],["has_website","Already has a website"],["hard_no","Hard no"],["callback","Callback requested"],["dm_unavailable","Decision maker unavailable"],["meeting_booked","Meeting booked"],["presentation_booked","Presentation booked"],["sale_closed","Sale closed"]];const smax=Math.max(1,...SL.map(([k])=>M.sal[k]||0));
   const chart=`<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(340px,1fr));margin-top:16px"><div class="card"><div class="top"><div><h2>Technical results</h2><p class="sub">What happened when the phone was dialled. Click a result to see the calls.</p></div></div>${ONE?empty("No calls in this period."):`<div class="dn">${donut(techParts.map(([k,v])=>[k,v,TECHC[k]]),M.made)}<div class="dlg">${techParts.map(([k,v])=>`<button type="button" class="lgr" data-act="tmk" data-v="tech:${k==="other"?"wrong_number":k}" ${v?"":"disabled style=\"opacity:.45\""}><i style="background:${TECHC[k]}"></i><span>${TL[k]}</span><b>${v}</b><small>${pct(v,M.made)}</small></button>`).join("")}</div></div>`}</div>
    <div class="card"><div class="top"><div><h2>Sales outcomes</h2><p class="sub">What the person said, as logged by the rep. Click a bar to see the calls.</p></div></div>${SL.some(([k])=>M.sal[k])?SL.map(([k,l])=>{const v=M.sal[k]||0;return`<button type="button" class="hbr" data-act="tmk" data-v="sal:${k}"><span>${l}</span><span class="trk"><i style="width:${v/smax*100}%;background:${SALC[k]}"></i></span><b>${v}<small>${pct(v,M.ans)}</small></b></button>`}).join("")+`<p class="cn" style="margin-top:8px">Percentages are of answered calls.</p>`:empty("No sales outcomes in this period.")}</div></div>`;
   const E=people.map(p=>[p,tmEmp(R,p)]);
@@ -1592,7 +1607,7 @@ PAGES.assistants=function(){
 
 PAGES.settings=function(){
   return`<div class="wrap">${head("Settings","Appearance, website prices, delivery time and your data.")}
-  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">${appearanceCard()}<div class="card"><h2>Website packages</h2><p class="sub" style="margin-bottom:6px">These appear as one-tap options when you record a sale. A manual amount is always available.</p>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">${appearanceCard()}${ggCard()}<div class="card"><h2>Website packages</h2><p class="sub" style="margin-bottom:6px">These appear as one-tap options when you record a sale. A manual amount is always available.</p>
   <form data-form="prices"><div class="two">${S.prices.map((p,i)=>`<div><label class="lab" for="pr${i}">Package ${i+1} (£)</label><input class="fi" id="pr${i}" name="p${i}" type="number" min="1" step="1" value="${p}"></div>`).join("")}</div>
   <label class="lab" for="bd">Default delivery time (days)</label><input class="fi" id="bd" name="bd" type="number" min="1" value="${S.buildDays}"><div class="acts"><button class="btn pri" type="submit">Save</button></div></form></div>
   <div class="card"><h2>Reps</h2><p class="sub">The people you choose between when logging sales, leads, tasks and calls.</p><div style="margin:10px 0">${S.reps.map(r=>`<div class="act-i" style="align-items:center"><span style="display:flex;gap:10px;align-items:center"><span class="av ${avc(r)}">${esc(r[0])}</span>${esc(r)}</span><button class="btn sm ghost" data-act="delrep" data-v="${esc(r)}">Remove</button></div>`).join("")}</div><form data-form="addrep" style="display:flex;gap:10px"><input class="fi" name="name" placeholder="Add a rep" required aria-label="New rep name"><button class="btn pri" type="submit">Add</button></form></div>
@@ -1702,7 +1717,7 @@ function callModal(id,key){
   const grp=OGRP.map(([t,ks])=>`<div class="lt" style="padding-left:0">${t}</div><div class="ocg">${ks.map(x=>`<label class="oc ${OUT[x][1]}"><input type="radio" name="out" value="${x}" ${x===k?"checked":""} required><span><i></i>${OUT[x][0]}</span></label>`).join("")}</div>`).join("");
   simpleModal("Log a call",`${leadF}<label class="lab" style="margin-top:14px">What happened</label>${grp}
   <div id="cbw" style="display:none"><label class="lab" for="k4">Call back on</label><input class="fi" id="k4" name="cbAt" type="datetime-local" value="${toDate(Date.now()+DAY)}T10:00"></div>
-  <div id="apw" style="display:none"><label class="lab" for="k6">When is it? (optional, adds it to Tasks)</label><input class="fi" id="k6" name="apptAt" type="datetime-local" value="${toDate(Date.now()+2*DAY)}T10:00"><label class="lab" for="k7">Google Meet link (optional)</label><input class="fi" id="k7" name="meet" type="url" placeholder="https://meet.google.com/abc-defg-hij" autocomplete="off"></div>
+  <div id="apw" style="display:none"><label class="lab" for="k6">When is it? (optional, adds it to Tasks)</label><input class="fi" id="k6" name="apptAt" type="datetime-local" value="${toDate(Date.now()+2*DAY)}T10:00"><label class="lab" for="k7">Google Meet link (optional)</label><input class="fi" id="k7" name="meet" type="url" placeholder="https://meet.google.com/abc-defg-hij" autocomplete="off">${ggBox(lead)}</div>
   <label id="slw" class="tk2" style="display:none"><input type="checkbox" name="sale" checked> Record the website sale next</label>
   <label id="dcw" class="tk2" style="display:none"><input type="checkbox" name="dnc"> Do not contact this business again</label>
   <label class="lab" for="k5">Note (optional)</label><textarea class="fi" id="k5" name="note" rows="2"></textarea><label class="lab">Called by</label>${OWN(lead&&ui.person==="Team"?lead.owner:null)}`,"call","Save call");callToggle()}
@@ -1923,7 +1938,7 @@ document.addEventListener("click",e=>{
    case"openProj":setProject(v);render();$("#main").scrollTop=0;break;
    case"addProject":newProjectModal();break;
    case"delproj":confirmModal("Delete this project?","All of its leads, sales, clients and tasks will be removed. This can't be undone.","delproj");break;
-   case"do":if(v.startsWith("deltask:")){const id=v.slice(8),t=S.tasks.find(x=>x.id===id);if(t){S.tasks=S.tasks.filter(x=>x.id!==id);log("sales","Deleted: "+t.title,t.owner);save();closeModal();render();toast("Deleted.")}break}if(lpDo(v)||txDo(v))break;if(v.startsWith("delfilter:")){S.filters=S.filters.filter(x=>x.id!==v.slice(10));save();closeModal();render();toast("Saved filter deleted.")}else if(v==="rmsample"){removeSample()}else if(v==="clear"){S.sales=[];S.leads=[];S.clients=[];S.projects=[];S.tasks=[];S.calls=[];S.content=[];S.activity=[];S.notes=[];S.contacts=[];S.deals=[];S.docs=[];S.hist=[];S.outbox=[];save();closeModal();render();toast("Cleared.")}
+   case"do":if(v.startsWith("deltask:")){const id=v.slice(8),t=S.tasks.find(x=>x.id===id);if(t){if(ggOn()&&ggMine(t))ggDel(t);S.tasks=S.tasks.filter(x=>x.id!==id);log("sales","Deleted: "+t.title,t.owner);save();closeModal();render();toast("Deleted.")}break}if(lpDo(v)||txDo(v))break;if(v.startsWith("delfilter:")){S.filters=S.filters.filter(x=>x.id!==v.slice(10));save();closeModal();render();toast("Saved filter deleted.")}else if(v==="rmsample"){removeSample()}else if(v==="clear"){S.sales=[];S.leads=[];S.clients=[];S.projects=[];S.tasks=[];S.calls=[];S.content=[];S.activity=[];S.notes=[];S.contacts=[];S.deals=[];S.docs=[];S.hist=[];S.outbox=[];save();closeModal();render();toast("Cleared.")}
      else if(v==="delproj"){ST.pjs=ST.pjs.filter(x=>x.id!==ST.cur);delete ST.data[ST.cur];save();closeModal();setProject(null);render()}break;
    case"delrep":{if(S.reps.length<2){toast("A project needs at least one rep.");break}
      const used=[S.sales,S.leads,S.tasks,S.calls].some(a=>a.some(x=>x.owner===v));if(used){toast(v+" has records, so can't be removed.");break}
@@ -1955,7 +1970,9 @@ document.addEventListener("click",e=>{
    case"pot":{const l=S.leads.find(x=>x.id===v),o=["hot","warm","cold","dead","unrated"];l.potManual=o[(o.indexOf(leadPot(l))+1)%5];save();render();break}
    case"move":{const l=S.leads.find(x=>x.id===v),d=+el.dataset.d;if(d>0&&l.stage===STAGES.length-1){saleModal(l);break}l.stage=Math.max(0,l.stage+d);log("sales",`${l.name} moved to ${STAGES[l.stage]}`,l.owner);autoFire("stage",l,l.stage);save();render();break}
    case"tedit":taskEditModal(v);break;
-   case"tdel":{const t=S.tasks.find(x=>x.id===v);if(!t)break;confirmModal("Delete this?",esc(t.title)+" will be removed. This can't be undone.","deltask:"+v);break}
+   case"ggconnect":ggConnect();break;
+   case"ggdisc":ggDisc();break;
+   case"tdel":{const t=S.tasks.find(x=>x.id===v);if(!t)break;confirmModal("Delete this?",esc(t.title)+" will be removed."+(t.gev?" It will also be cancelled on Google Calendar.":"")+" This can't be undone.","deltask:"+v);break}
    case"task":{const t=S.tasks.find(x=>x.id===v);t.done=!t.done;t.doneAt=t.done?Date.now():null;if(t.done){log("ops",`Task completed: ${t.title}`,t.owner);if(t.callId){const c=S.calls.find(x=>x.id===t.callId);if(c)c.cbDone=true}}save();render();break}
    case"cbdone":{const c=S.calls.find(x=>x.id===v);c.cbDone=true;S.tasks.filter(t=>t.callId===c.id).forEach(t=>{t.done=true;t.doneAt=Date.now()});save();render();break}
    case"paid":{const s=S.sales.find(x=>x.id===v),c=S.clients.find(x=>x.id===s.clientId);s.paid=true;s.paidOn=Date.now();S.tasks.filter(t=>t.saleId===s.id).forEach(t=>t.done=true);log("finance",`Payment received: ${c.name} · ${gbp(s.amount)}`,s.owner);save();render();toast("Payment recorded. Revenue updated.");break}
@@ -2012,7 +2029,8 @@ document.addEventListener("submit",e=>{
    case"renamefilter":{const x=S.filters.find(y=>y.id===f.dataset.id);if(x)x.name=d.name.trim();save();closeModal();render();toast("Renamed.");break}
    case"call":{const m=OUT[d.out];if(!m){toast("Pick what happened.");return}const l=S.leads.find(x=>x.id===d.leadId);
      const c=addCall({leadId:d.leadId,tech:m[2],sales:m[3],owner:d.owner,note:d.note,cbAt:d.cbAt?+new Date(d.cbAt):null});
-     if((d.out==="meeting_booked"||d.out==="presentation_booked")&&d.apptAt){c.apptAt=+new Date(d.apptAt);addTask({title:`${m[0]}: ${c.name}`,dept:"sales",owner:d.owner,due:c.apptAt,callId:c.id,leadId:c.leadId,kind:d.out==="meeting_booked"?"meeting":"presentation",created:Date.now(),meet:(urlOk(normUrl(String(d.meet||"").trim()))?normUrl(String(d.meet).trim()):"")})}
+     if((d.out==="meeting_booked"||d.out==="presentation_booked")&&d.apptAt){c.apptAt=+new Date(d.apptAt);addTask({title:`${m[0]}: ${c.name}`,dept:"sales",owner:d.owner,due:c.apptAt,callId:c.id,leadId:c.leadId,kind:d.out==="meeting_booked"?"meeting":"presentation",created:Date.now(),meet:(urlOk(normUrl(String(d.meet||"").trim()))?normUrl(String(d.meet).trim()):"")});
+       if(ggOn()&&d.gcr&&!urlOk(normUrl(String(d.meet||"").trim())))ggBook(S.tasks[S.tasks.length-1],!!d.ginv)}
      if(d.dnc&&l&&(d.out==="hard_no"||d.out==="not_interested")){l.dnc=true;l.pot="dead";l.potManual=null}
      save();closeModal();render();toast("Call logged: "+m[0]+".");if(d.out==="sale_closed"&&d.sale&&l)setTimeout(()=>saleModal(l),250);break}
    case"project":{const p=S.projects.find(x=>x.id===f.dataset.id),c=S.clients.find(x=>x.id===p.clientId);const old=p.status;p.status=d.status;p.progress=d.status==="Launched"?100:+d.progress;p.deadline=+new Date(d.deadline+"T17:00");p.preview=d.preview;p.live=d.live;p.notes=d.notes;
@@ -2021,6 +2039,10 @@ document.addEventListener("submit",e=>{
      const id=uid();ST.pjs.push({id,name:d.name.trim(),created:Date.now()});ST.data[id]=Object.assign(mkData(),{reps});save();closeModal();setProject(id);if(d.sample)loadSample(true);render();toast(d.name.trim()+(d.sample?" created with sample data.":" created."));break}
    case"addrep":{const n=d.name.trim();if(n&&!S.reps.includes(n)&&S.reps.length<8){S.reps.push(n);save();render()}else toast("That rep is already there, or you have 8 already.");break}
    case"renameproj":{ST.pjs.find(x=>x.id===ST.cur).name=d.name.trim();save();render();toast("Renamed.");break}
+   case"ggcfg":{const cid=String(d.cid||"").trim();if(cid&&!/^[\w-]+\.apps\.googleusercontent\.com$/.test(cid)){toast("That doesn't look like a Client ID. It ends in .apps.googleusercontent.com");return}
+     const inv=String(d.invite||"").split(/[,;\s]+/).map(x=>x.trim().toLowerCase()).filter(Boolean);if(inv.some(x=>!EMAILRE.test(x))){toast("One of the invite emails doesn't look right.");return}
+     const changed=(S.google||{}).cid!==cid;S.google=Object.assign({},S.google,{cid,invite:[...new Set(inv)],mins:+d.mins||30});if(changed&&GG.mail){ggClear()}
+     save();if(cid)ggLoad().catch(()=>{});render();toast(cid?"Saved. Press Connect Google next.":"Saved.");break}
    case"prices":{S.prices=[0,1,2,3].map(i=>+d["p"+i]||S.prices[i]);S.buildDays=+d.bd||14;save();toast("Saved. New prices appear in the sale form.");break}
   }
 });
@@ -2362,6 +2384,83 @@ function apptTick(){
   }catch(e){}}
 setInterval(apptTick,20000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)apptTick()});setTimeout(apptTick,4000);
 document.addEventListener("click",e=>{const el=e.target.closest("[data-act=notifon]");if(!el)return;e.stopPropagation();try{Notification.requestPermission().then(()=>render())}catch(x){}},true);
+/* =============== Google: Calendar + Meet + Gmail, straight from the CRM =============== */
+const GGK="c21gt",GGM="c21gm",GGSC="https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/gmail.send https://www.googleapis.com/auth/userinfo.email";
+const GG={tok:null,exp:0,mail:""};
+try{GG.mail=localStorage.getItem(GGM)||"";const s=JSON.parse(sessionStorage.getItem(GGK)||"null");if(s&&s.e>Date.now()){GG.tok=s.t;GG.exp=s.e}}catch(e){}
+const ggCid=()=>(S&&S.google&&S.google.cid)||"";
+const ggOn=()=>!!ggCid()&&!!GG.mail;
+const ggMine=t=>!!t.gev&&(!t.gby||t.gby===GG.mail);
+const leadMail=l=>[l.email,l.bemail,l.email2].map(x=>String(x||"").trim()).find(x=>EMAILRE.test(x))||"";
+let GGL=null,GGTC=null,GGP=[];
+function ggLoad(){if(window.google&&google.accounts&&google.accounts.oauth2)return Promise.resolve();if(GGL)return GGL;
+  GGL=new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.async=true;s.onload=()=>ok();s.onerror=()=>{GGL=null;no(new Error("Couldn't reach Google. Check your connection or ad blocker."))};document.head.appendChild(s)});return GGL}
+function ggFlush(err,tok){const a=GGP;GGP=[];a.forEach(p=>err?p.no(err):p.ok(tok))}
+function ggClient(){if(GGTC)return GGTC;
+  GGTC=google.accounts.oauth2.initTokenClient({client_id:ggCid(),scope:GGSC,
+    callback:r=>{if(!r||!r.access_token){ggFlush(new Error((r&&(r.error_description||r.error))||"Google sign-in was cancelled."));return}
+      if(r.scope&&(!/calendar\.events/.test(r.scope)||!/gmail\.send/.test(r.scope))){ggFlush(new Error("Tick every permission box on Google's screen (Calendar and Gmail), then connect again."));return}
+      GG.tok=r.access_token;GG.exp=Date.now()+((+r.expires_in||3600)-60)*1000;try{sessionStorage.setItem(GGK,JSON.stringify({t:GG.tok,e:GG.exp}))}catch(e){}ggFlush(null,GG.tok)},
+    error_callback:e=>ggFlush(new Error(e&&e.type==="popup_closed"?"The Google window was closed before finishing.":e&&e.type==="popup_failed_to_open"?"Your browser blocked the Google window. Allow pop-ups for this site and try again.":"Google sign-in didn't complete."))});
+  return GGTC}
+/* must be called straight from a click or submit, so the Google window isn't blocked */
+function ggToken(interactive){if(GG.tok&&Date.now()<GG.exp)return Promise.resolve(GG.tok);
+  return new Promise((ok,no)=>{if(!ggCid()){no(new Error("Add your Google Client ID in Settings first."));return}
+    if(!window.google||!google.accounts||!google.accounts.oauth2){ggLoad().catch(()=>{});no(new Error("Google is still loading. Try again in a second."));return}
+    GGP.push({ok,no});if(GGP.length>1)return;
+    try{ggClient().requestAccessToken({prompt:interactive?"consent":"",login_hint:GG.mail&&/@/.test(GG.mail)?GG.mail:undefined})}catch(e){ggFlush(e)}})}
+async function ggReq(m,u,b){const tok=await ggToken();
+  const r=await fetch(u,{method:m,headers:Object.assign({Authorization:"Bearer "+tok},b?{"Content-Type":"application/json"}:{}),body:b?JSON.stringify(b):undefined});
+  if(r.status===204||(m==="DELETE"&&(r.status===404||r.status===410)))return{};
+  let j={};try{j=await r.json()}catch(e){}
+  if(!r.ok){if(r.status===401){GG.tok=null;try{sessionStorage.removeItem(GGK)}catch(e){}}const msg=j.error&&(j.error.message||j.error)||("Google said "+r.status);throw new Error(String(msg).slice(0,200))}
+  return j}
+const GGTZ=()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||"Europe/London"}catch(e){return"Europe/London"}};
+function ggEvBody(t,l,to,create){const mins=+((S.google||{}).mins)||30,k=lpKind(t)==="meeting"?"Meeting":"Presentation",tz=GGTZ();
+  const desc=[l?"Business: "+l.name:"",l&&lpName(l)?"Contact: "+lpName(l):"",l&&(l.phone||l.mobile)?"Phone: "+(l.mobile||l.phone):"",t.owner?"Booked by: "+t.owner:"","Booked in the 21clicks CRM"].filter(Boolean).join("\n");
+  const b={summary:t.title||k,description:desc,start:{dateTime:new Date(t.due).toISOString(),timeZone:tz},end:{dateTime:new Date(t.due+mins*60000).toISOString(),timeZone:tz}};
+  if(create){b.attendees=to.map(email=>({email}));b.reminders={useDefault:false,overrides:[{method:"popup",minutes:10},{method:"popup",minutes:0}]};b.conferenceData={createRequest:{requestId:uid()+uid(),conferenceSolutionKey:{type:"hangoutsMeet"}}}}
+  return b}
+function ggBook(t,inv){const pid=ST.cur,p=ggToken();
+  return p.then(async()=>{const l=t.leadId?S.leads.find(x=>x.id===t.leadId):null,me=(GG.mail||"").toLowerCase(),to=new Set();
+    if(inv&&l){const m=leadMail(l);if(m)to.add(m.toLowerCase())}((S.google||{}).invite||[]).forEach(x=>to.add(String(x).toLowerCase()));to.delete(me);
+    const ev=await ggReq("POST","https://www.googleapis.com/calendar/v3/calendars/primary/events?conferenceDataVersion=1&sendUpdates=all",ggEvBody(t,l,[...to],true));
+    t.gev=ev.id;t.gby=GG.mail;if(ev.htmlLink)t.gcal=ev.htmlLink;if(ev.hangoutLink)t.meet=ev.hangoutLink;
+    if(l)hlog(l,"meeting","Added to Google Calendar",(ev.hangoutLink?"Meet link: "+ev.hangoutLink+". ":"")+(to.size?"Invite sent to "+[...to].join(", ")+".":"No invite sent."));
+    if(ST.cur===pid){save();render()}
+    toast(ev.hangoutLink?"On Google Calendar, Meet link added.":"On Google Calendar.")})
+  .catch(e=>toast("Booked here, but not on Google Calendar: "+e.message))}
+function ggUpdate(t){const p=ggToken();
+  return p.then(async()=>{const b=ggEvBody(t,null,[],false);delete b.description;await ggReq("PATCH","https://www.googleapis.com/calendar/v3/calendars/primary/events/"+encodeURIComponent(t.gev)+"?sendUpdates=all",b);toast("Google Calendar updated.")})
+  .catch(e=>toast("Saved here, but Google Calendar didn't update: "+e.message))}
+function ggDel(t){const p=ggToken();
+  return p.then(()=>ggReq("DELETE","https://www.googleapis.com/calendar/v3/calendars/primary/events/"+encodeURIComponent(t.gev)+"?sendUpdates=all"))
+  .catch(e=>toast("Deleted here, but it's still on Google Calendar: "+e.message))}
+const ggB64=s=>btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const ggU8=s=>{let r="";for(const x of new TextEncoder().encode(s))r+=String.fromCharCode(x);return r};
+function ggMime(to,sub,body){const cl=x=>String(x).replace(/[\r\n]+/g," ").trim();
+  return ggB64(["To: "+cl(to),"Subject: =?UTF-8?B?"+btoa(ggU8(cl(sub)))+"?=","MIME-Version: 1.0","Content-Type: text/plain; charset=UTF-8","Content-Transfer-Encoding: base64","",btoa(ggU8(String(body).replace(/\r?\n/g,"\r\n"))).replace(/(.{76})/g,"$1\r\n")].join("\r\n"))}
+function ggSend(to,sub,body){const p=ggToken();return p.then(()=>ggReq("POST","https://gmail.googleapis.com/gmail/v1/users/me/messages/send",{raw:ggMime(to,sub,body)}))}
+function ggConnect(){if(!window.google||!google.accounts||!google.accounts.oauth2){ggLoad().then(()=>render()).catch(e=>toast(e.message));toast("Google is still loading. Press Connect again in a second.");return}
+  ggToken(true).then(async()=>{let m="";try{m=(await ggReq("GET","https://www.googleapis.com/oauth2/v3/userinfo")).email||""}catch(e){}
+    GG.mail=m||"your Google account";try{localStorage.setItem(GGM,GG.mail)}catch(e){}render();toast("Google connected as "+GG.mail+".")}).catch(e=>toast(e.message))}
+function ggClear(){const t=GG.tok;GG.tok=null;GG.exp=0;GG.mail="";GGTC=null;try{sessionStorage.removeItem(GGK);localStorage.removeItem(GGM)}catch(e){}return t}
+function ggDisc(){const t=ggClear();try{if(t&&window.google&&google.accounts&&google.accounts.oauth2)google.accounts.oauth2.revoke(t,()=>{})}catch(e){}render();toast("Google disconnected on this device.")}
+setInterval(()=>{try{if(S&&ggCid())ggLoad().catch(()=>{})}catch(e){}},15000);setTimeout(()=>{try{if(S&&ggCid())ggLoad().catch(()=>{})}catch(e){}},2500);
+const ggBox=(l,t)=>{if(!ggCid())return`<p class="cn" style="margin-top:12px">Connect Google in Settings and the Meet link is made for you.</p>`;
+  if(!ggOn())return`<p class="cn" style="margin-top:12px">Google isn't connected on this device. Connect it in Settings to have the Meet link made for you.</p>`;
+  if(t&&t.gev)return`<p class="cn" style="margin-top:12px">${ic("cal",14)} On Google Calendar${t.gby&&t.gby!==GG.mail?" ("+esc(t.gby)+"'s calendar, change it there)":". Changing the date or title updates the invite"}.</p>`;
+  const em=l&&leadMail(l);
+  return`<label class="tk2"><input type="checkbox" name="gcr" checked> Create a Google Calendar event with a Meet link <small style="color:var(--muted)">(for meetings and presentations, leave the link box empty)</small></label><label class="tk2" style="margin-top:6px"><input type="checkbox" name="ginv" checked> Email the invite to ${em?esc(em):"the lead, if we have their email"}</label>`};
+function ggCard(){const g=S.google||{},cid=g.cid||"",on=ggOn();
+  return`<div class="card"><h2>Google Meet, Calendar and Gmail</h2><p class="sub">A booked meeting gets a Calendar event and Meet link made for you, Google reminds you at the time, and emails can go from your Gmail.</p>
+  ${cid?"":`<details class="gg-how" open><summary>How to get your Client ID (once, about 5 minutes)</summary><ol class="gg-steps"><li>Go to <b>console.cloud.google.com</b> and create a project called 21clicks CRM.</li><li>APIs &amp; Services, Library: turn on <b>Google Calendar API</b> and <b>Gmail API</b>.</li><li>OAuth consent screen: choose External, add you and Ash as <b>test users</b>, and add the scopes calendar.events, gmail.send and userinfo.email.</li><li>Credentials, Create credentials, OAuth client ID, Web application. Under Authorised JavaScript origins add <b>${esc(location.origin)}</b></li><li>Copy the Client ID it gives you and paste it below. It isn't a secret.</li></ol></details>`}
+  <form data-form="ggcfg"><label class="lab" for="gg-c">Google Client ID</label><input class="fi" id="gg-c" name="cid" value="${esc(cid)}" placeholder="123456789-abc.apps.googleusercontent.com" autocomplete="off" spellcheck="false">
+  <label class="lab" for="gg-i">Also invite to every booking <small style="color:var(--muted)">(e.g. your partner, comma separated)</small></label><input class="fi" id="gg-i" name="invite" value="${esc((g.invite||[]).join(", "))}" placeholder="ash@21clicks.io" autocomplete="off">
+  <label class="lab" for="gg-m">Event length</label><select class="fi" id="gg-m" name="mins">${[15,30,45,60].map(m=>`<option value="${m}" ${(+g.mins||30)===m?"selected":""}>${m} minutes</option>`).join("")}</select>
+  <div class="acts" style="justify-content:space-between;align-items:center"><span style="color:var(--muted);font-size:13px">${on?"Connected as <b>"+esc(GG.mail)+"</b>":cid?"Not connected on this device":""}</span><span style="display:flex;gap:8px">${cid?(on?`<button type="button" class="btn" data-act="ggdisc">Disconnect</button>`:`<button type="button" class="btn pri" data-act="ggconnect">Connect Google</button>`):""}<button class="btn ${cid?"":"pri"}" type="submit">Save</button></span></div></form>
+  ${on?`<p class="cn" style="margin-top:10px">Each person connects their own Google account on their own device. Google may ask you to sign in again about once an hour, that's normal.</p>`:""}</div>`}
+
 /* =============== shared cloud (Supabase) =============== */
 const CLOUD={url:"https://qemczulkihrsmshaqabs.supabase.co",key:"sb_publishable_yw16KEGriucBHyOuvA8-GA_bwQywWvU"};
 const KINDS=["sales","leads","clients","projects","tasks","calls","content","activity","notes","contacts","deals","docs","hist","tpls","rules","outbox","filters"];
@@ -2565,7 +2664,7 @@ async function cloudLoad(){
 }
 async function cloudOut(){
   try{await CL.sb.auth.signOut()}catch(e){}
-  try{sessionStorage.removeItem("c21who")}catch(e){}
+  try{sessionStorage.removeItem("c21who")}catch(e){}ggClear();
   try{localStorage.removeItem(KEY);localStorage.removeItem("c21ui");UIR=false}catch(e){}
   CL.on=false;location.hash="";location.reload();
 }
