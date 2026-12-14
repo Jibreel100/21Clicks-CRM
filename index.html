@@ -2081,7 +2081,7 @@ document.addEventListener("change",e=>{const t=e.target;if(!t||!t.dataset||!t.da
 const CLOUD={url:"https://qemczulkihrsmshaqabs.supabase.co",key:"sb_publishable_yw16KEGriucBHyOuvA8-GA_bwQywWvU"};
 const KINDS=["sales","leads","clients","projects","tasks","calls","content","activity","notes","contacts","deals","docs","hist","tpls","rules","outbox","filters"];
 const CL={on:false,sb:null,me:null,email:"",person:null,snap:new Map(),since:"",dirty:false,busy:false,again:false,t:null,poll:null,pulling:false,late:false,state:"off",at:0,err:""};
-const G={mode:"in",busy:false,msg:"",ok:false};
+const G={mode:"pw",busy:false,msg:"",ok:false};
 function cstr(v){if(v===null||typeof v!=="object")return JSON.stringify(v);if(Array.isArray(v))return"["+v.map(x=>x===undefined?"null":cstr(x)).join(",")+"]";const k=Object.keys(v).filter(x=>v[x]!==undefined).sort();return"{"+k.map(x=>JSON.stringify(x)+":"+cstr(v[x])).join(",")+"}"}
 const ckey=(p,k,i)=>p+"\u0001"+k+"\u0001"+i;
 function cloudDirty(){if(!CL.on)return;CL.dirty=true;cloudChip();clearTimeout(CL.t);CL.t=setTimeout(cloudPush,700)}
@@ -2193,19 +2193,19 @@ function gateHtml(){
   const wm=`<div class="lg" role="img" aria-label="21clicks CRM"><div class="wmw"><span class="wm"><b>21</b><i>CLICKS</i></span><em class="wcrm">CRM</em></div><small class="wtag">IT STARTS WITH ONE</small></div>`;
   if(load)return`<div class="gcard">${wm}<p class="gload" role="status">${esc(G.msg||"Loading…")}</p></div>`;
   if(pick)return`<div class="gcard">${wm}<h1>Who's using the CRM?</h1><p class="gsub">Pick your name. Your calls and numbers are saved under it.</p><div class="gpick">${["Jibreel","Ash"].map(n=>`<button type="button" class="gp" data-act="who" data-v="${n}"><span class="av ${n==="Jibreel"?"c0":"c1"}">${n[0]}</span>${n}</button>`).join("")}</div><p class="gsw">${CL.on?`<button type="button" class="back" data-act="gcancel">Cancel</button>`:`Signed in as ${esc(CL.email)} · <button type="button" class="back" data-act="signout">Sign out</button>`}</p></div>`;
-  const title=claim?"Enter the invite code":up?"Create the team login":code?"Enter your code":"Sign in";
-  const sub=claim?"You're signed in, but this login isn't approved for the team yet.":up?"Create the one shared team login. You need the invite code.":code?`We emailed a code to ${esc(G.email||"")}. It can take a minute to arrive.`:otp?"We'll email you a code. One login for the whole team, then you pick Jibreel or Ash.":"One login for the whole team. You pick Jibreel or Ash next.";
+  const title=claim?"Enter the invite code":up?"Set your password":code?"Enter your code":"Sign in";
+  const sub=claim?"You're signed in, but this login isn't approved for the team yet.":up?"Choose a password for the team login. You need the invite code. Use the same one every time you sign in.":code?`We emailed a code to ${esc(G.email||"")}. It can take a minute to arrive.`:otp?"We'll email you a code. One login for the whole team, then you pick Jibreel or Ash.":"One login for the whole team. You pick Jibreel or Ash next.";
   let fields="";
   if(otp)fields=`<label class="lab" for="g-mail">Email</label><input class="fi" id="g-mail" name="email" type="email" autocomplete="email" required value="${esc(G.email||"hello@21clicks.io")}">`;
   else if(code)fields=`<label class="lab" for="g-otp">Code from the email</label><input class="fi gotp" id="g-otp" name="token" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required placeholder="123456">`;
-  else if(pw||up)fields=`<label class="lab" for="g-mail">Email</label><input class="fi" id="g-mail" name="email" type="email" autocomplete="email" required><label class="lab" for="g-pw">Password</label><input class="fi" id="g-pw" name="password" type="password" autocomplete="${up?"new-password":"current-password"}" minlength="8" required>`;
+  else if(pw||up)fields=`<label class="lab" for="g-mail">Email</label><input class="fi" id="g-mail" name="email" type="email" autocomplete="email" required value="${esc(G.email||"hello@21clicks.io")}"><label class="lab" for="g-pw">Password</label><input class="fi" id="g-pw" name="password" type="password" autocomplete="${up?"new-password":"current-password"}" minlength="8" required>`;
   if(up||claim)fields+=`<label class="lab" for="g-code">Invite code</label><input class="fi" id="g-code" name="code" autocomplete="off" required placeholder="xxxx-xxxx-xxxx-xxxx">`;
-  const btn=claim?"Continue":up?"Create login":code?"Sign in":otp?"Email me a code":"Sign in";
+  const btn=claim?"Continue":up?"Save password and sign in":code?"Sign in":otp?"Email me a code":"Sign in";
   const foot=claim?`<button type="button" class="back" data-act="signout">Use a different account</button>`
    :code?`<button type="button" class="back" data-act="gmode" data-v="in">Send a new code</button>`
    :up?`Already created it? <button type="button" class="back" data-act="gmode" data-v="pw">Sign in</button>`
    :otp?`<button type="button" class="back" data-act="gmode" data-v="pw">Use a password instead</button>`
-   :`<button type="button" class="back" data-act="gmode" data-v="in">Email me a code instead</button> · <button type="button" class="back" data-act="gmode" data-v="up">Create a password login</button>`;
+   :`First time, or forgot it? <button type="button" class="back" data-act="gmode" data-v="up">Set your password with the invite code</button>`;
   return`<div class="gcard">${wm}<h1>${title}</h1><p class="gsub">${sub}</p>
   <form id="gform" novalidate>${fields}<div class="gmsg ${G.ok?"ok":""}" role="alert">${esc(G.msg||"")}</div>
   <button class="btn pri gbtn" type="submit" ${G.busy?"disabled":""}>${G.busy?"One moment…":btn}</button></form><p class="gsw">${foot}</p></div>`;
@@ -2229,18 +2229,20 @@ async function gateSubmit(f){
     else if(m==="pw"){const {data,error}=await CL.sb.auth.signInWithPassword({email:mail,password:pw});if(error)throw error;await cloudStart(data.user)}
     else if(m==="up"){
       const claim={code:String(d.code).trim()};
-      const {data,error}=await CL.sb.auth.signUp({email:mail,password:pw});if(error)throw error;
-      if(data.session){await cloudStart(data.session.user,claim)}
-      else{const r=await CL.sb.auth.signInWithPassword({email:mail,password:pw});
-        if(r.error){try{localStorage.setItem("c21claim",JSON.stringify(claim))}catch(x){}showGate("pw","We've emailed you a confirmation link. Open it, then sign in here.",true)}
-        else await cloudStart(r.data.user,claim)}
+      let rr;try{rr=await fetch(CLOUD.url+"/functions/v1/crm-register",{method:"POST",headers:{"Content-Type":"application/json",apikey:CLOUD.key},body:JSON.stringify({email:mail,password:pw,code:claim.code})})}catch(x){throw new Error("Failed to fetch")}
+      if(!rr.ok){let j={};try{j=await rr.json()}catch(x){}
+        if(rr.status===403)throw new Error("invite code");
+        if(rr.status===429){showGate(null,"Too many wrong codes. Wait 15 minutes and try again.");return}
+        throw new Error(j.detail||"Couldn't create the login. Try again.")}
+      const r=await CL.sb.auth.signInWithPassword({email:mail,password:pw});if(r.error)throw r.error;
+      await cloudStart(r.data.user,claim)
     }else{const {data}=await CL.sb.auth.getUser();await cloudStart(data.user,{code:String(d.code).trim()})}
   }catch(e){showGate(null,nice(e))}
 }
 async function cloudStart(user,claim){
   setGate("Signing you in…");
   let {data:m,error}=await CL.sb.from("crm_members").select("user_id").eq("user_id",user.id).maybeSingle();
-  if(error){showGate("in",nice(error));return}
+  if(error){showGate("pw",nice(error));return}
   if(!m){
     let c=claim;if(!c){try{c=JSON.parse(localStorage.getItem("c21claim")||"null")}catch(x){}}
     const r=await CL.sb.rpc("crm_claim",{p_code:c?c.code:null});
@@ -2263,7 +2265,7 @@ async function pickWho(n){
 }
 async function cloudLoad(){
   setGate("Loading your CRM…");
-  let rows;try{rows=await cloudFetch("",true)}catch(e){showGate("in",nice(e));return}
+  let rows;try{rows=await cloudFetch("",true)}catch(e){showGate("pw",nice(e));return}
   const hadLocal=ST.pjs.length>0;
   if(rows.some(r=>r.kind==="project"&&!r.deleted)||!hadLocal){ST.pjs=[];ST.data={};ST.cur=null;S=null}
   CL.snap=new Map();CL.since="";
@@ -2289,7 +2291,7 @@ async function boot(){
   showGate("load","Opening…");
   let linkErr="";try{const h=new URLSearchParams((location.hash||"").replace(/^#/,""));if(h.get("error_description")){linkErr=/expired|invalid/i.test(h.get("error_description"))?"That sign-in link has expired or was already used. Ask for a new one.":h.get("error_description").replace(/\+/g," ");history.replaceState(null,"",location.pathname)}}catch(e){}
   let ses=null;try{const r=await CL.sb.auth.getSession();ses=r.data.session}catch(e){}
-  if(ses)await cloudStart(ses.user);else showGate("in",linkErr);
+  if(ses)await cloudStart(ses.user);else showGate("pw",linkErr);
 }
 /* ---- backup ---- */
 function backupDownload(){
