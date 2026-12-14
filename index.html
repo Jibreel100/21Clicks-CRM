@@ -499,6 +499,10 @@ div.lp-err{background:var(--rd-bg);border:1px solid var(--rd-c);color:var(--rd-f
 .oc.nc{background:#fff;color:#0F1722}.oc.na{background:#F5B83D;color:#2B1B00}.oc.vm{background:#8F98AC;color:#0B1220}.oc.bad{background:#5B6472;color:#fff}
 .oc.neg{background:#E5484D;color:#fff}.oc.neg2{background:#F4948F;color:#2B0A0A}.oc.may{background:#4C8DF6;color:#fff}.oc.pos{background:#2FBF71;color:#04210F}.oc.oth{background:#2A3B52;color:var(--ink)}
 .octiles{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}
+.tabs.pzt{flex-wrap:wrap;margin:6px 0 14px}.pzc{display:flex;gap:18px;align-items:end;flex-wrap:wrap;margin-bottom:14px}.pzc label{display:grid;gap:5px;font-size:12px;color:var(--muted)}.pzc .fi{width:150px}.pzc .pzt2{margin-left:auto;font-size:15px}
+.pzs{margin-bottom:12px}.pzs h3{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:15px}.pzn{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px}
+.pzl{margin:0 0 9px;line-height:1.55}.pzl .who{display:inline-block;min-width:34px;margin-right:8px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent2)}.pzl em{color:var(--muted);font-size:12.5px}
+.pzo{margin:22px 0 10px;font-size:16px}.pzob{margin-bottom:8px;padding:0}.pzob summary{cursor:pointer;padding:14px 18px;font-weight:600;list-style:none}.pzob summary::-webkit-details-marker{display:none}.pzob summary::before{content:"“";color:var(--accent2);margin-right:2px}.pzob[open] summary{border-bottom:1px solid var(--line)}.pzob .pzl{padding:14px 18px 6px}
 .octile{display:inline-flex;align-items:center;gap:8px;padding:5px 6px 5px 5px;border:1px solid var(--line);border-radius:999px;background:var(--card2);color:var(--ink);cursor:pointer;font:inherit}
 .octile b{font-size:13px;color:var(--ink2);padding-right:6px}
 .octile:hover{border-color:var(--line2)}.octile[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset;background:var(--card)}
@@ -624,6 +628,7 @@ const tshort=t=>new Date(t).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2
 function ago(t){const m=Math.round((Date.now()-t)/6e4);if(m<1)return"just now";if(m<60)return m+"m ago";const h=Math.round(m/60);if(h<24)return h+"h ago";if(h<48)return"Yesterday";return dshort(t)}
 function dueTxt(t){const s=new Date();s.setHours(0,0,0,0);const d=Math.floor((t-s)/DAY);if(d<0)return"Overdue · "+dshort(t);if(d===0)return"Today "+tshort(t);if(d===1)return"Tomorrow";return dshort(t)}
 const IC={
+ pitch:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
  outcomes:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>',
  overview:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
@@ -656,7 +661,7 @@ const IC={
  rev:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>',phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/>'
 };
 const ic=(n,s)=>`<svg class="i" viewBox="0 0 24 24" ${s?`style="width:${s}px;height:${s}px"`:""} aria-hidden="true">${IC[n]}</svg>`;
-const NAV=[["overview","Overview"],["leads","Leads"],["outcomes","Outcomes"],["pipeline","Sales Pipeline"],["clients","Clients"],["websites","Website Projects"],["marketing","Marketing"],["templates","Templates"],["finance","Finance"],["tasks","Tasks"],["team","Team"],["assistants","Assistants"],["settings","Settings"]];
+const NAV=[["overview","Overview"],["leads","Leads"],["outcomes","Outcomes"],["pitch","Call script"],["pipeline","Sales Pipeline"],["clients","Clients"],["websites","Website Projects"],["marketing","Marketing"],["templates","Templates"],["finance","Finance"],["tasks","Tasks"],["team","Team"],["assistants","Assistants"],["settings","Settings"]];
 const STAGES=["New Leads","Contacted","Presentation Booked","Proposal Sent"];
 const NGRP={overview:"Main",websites:"Work",team:"Manage"};
 let SIDEMIN=false;try{SIDEMIN=localStorage.getItem("c21side")==="1"}catch(x){}
@@ -1073,7 +1078,7 @@ PAGES.lead=function(){
   const body={overview:lpOverview,activity:lpActivity,calls:lpCallsTab,notes:lpNotesTab,deals:lpDealsTab,tasks:lpTasksTab,docs:lpDocsTab}[ui.lp.tab]||lpOverview;
   const loc=[cityOf(l),l.postcode].filter(Boolean).join(", ");
   return`<div class="wrap"><div class="head"><div><div class="lp-bc"><button type="button" class="lnk" data-act="nav" data-v="leads">${ic("left",14)} Leads</button><span>/</span><span>${esc(l.name)}</span></div><div class="lp-h1"><h1>${esc(l.name)}</h1>${stageChip(l)}${potChip(l)}${l.dnc?`<span class="st rd"><i></i>Do not contact</span>`:""}</div></div>${controls()}</div>
-  <div class="lp-acts"><button class="btn" data-act="lpedit" data-v="contact">${ic("edit",16)} Edit lead</button><button class="btn pri" data-act="logmenu" data-v="${l.id}" aria-haspopup="menu">${ic("phone",16)} Log call ${ic("chev",13)}</button><button class="btn" data-act="lpmail">${ic("mail",16)} Send email</button><button class="btn" data-act="lpnote">${ic("note",16)} Add note</button><button class="btn" data-act="lptask" data-v="task">${ic("tasks",16)} Create task</button><button class="btn" data-act="pop" data-v="lmore" aria-haspopup="menu" aria-label="More actions">${ic("more",18)} <span class="lp-ml">More</span></button>${ui.pop==="lmore"?`<div class="pop lp-pop" role="menu">${[["lphist","sms","Text message"],["lphist","meeting","Log a meeting"],["lpsale","","Record website sale"],["lpdnc","",l.dnc?"Remove do-not-contact flag":"Mark do not contact"],["lplink","","Copy link to this lead"]].map(([a,v,t])=>`<button role="menuitem" data-act="${a}" data-v="${v}">${t}</button>`).join("")}</div>`:""}</div>
+  <div class="lp-acts"><button class="btn" data-act="lpedit" data-v="contact">${ic("edit",16)} Edit lead</button><button class="btn pri" data-act="logmenu" data-v="${l.id}" aria-haspopup="menu">${ic("phone",16)} Log call ${ic("chev",13)}</button><button class="btn" data-act="pitchopen" data-v="${l.id}">${ic("pitch",16)} Pitch</button><button class="btn" data-act="lpmail">${ic("mail",16)} Send email</button><button class="btn" data-act="lpnote">${ic("note",16)} Add note</button><button class="btn" data-act="lptask" data-v="task">${ic("tasks",16)} Create task</button><button class="btn" data-act="pop" data-v="lmore" aria-haspopup="menu" aria-label="More actions">${ic("more",18)} <span class="lp-ml">More</span></button>${ui.pop==="lmore"?`<div class="pop lp-pop" role="menu">${[["lphist","sms","Text message"],["lphist","meeting","Log a meeting"],["lpsale","","Record website sale"],["lpdnc","",l.dnc?"Remove do-not-contact flag":"Mark do not contact"],["lplink","","Copy link to this lead"]].map(([a,v,t])=>`<button role="menuitem" data-act="${a}" data-v="${v}">${t}</button>`).join("")}</div>`:""}</div>
   <section class="card lp-hero" aria-label="Lead summary"><div class="lp-id"><span class="lp-av" aria-hidden="true">${esc(lpInit(l.name))}</span><div style="min-width:0"><b>${esc(l.name)}</b><small>${ic("leads",15)} ${esc(lpName(l)||"No contact person yet")}${l.title?" · "+esc(l.title):""}</small><small>${ic("building",15)} ${esc([l.industry,l.category].filter(Boolean).join(" · ")||"No industry yet")}</small><small>${ic("pinloc",15)} ${esc(loc||"No location yet")}</small></div></div>
   <div class="lp-ph">${ph?`<div class="lp-phrow"><a class="lp-tel" href="tel:${telHref(ph)}" title="Call ${esc(ph)}">${esc(ph)}</a><button type="button" class="ib2" data-act="copy" data-v="${esc(ph)}" aria-label="Copy ${esc(ph)}" title="Copy number">${ic("copy",19)}</button><a class="ib2 pri" href="tel:${telHref(ph)}" aria-label="Call ${esc(ph)}" title="Call">${ic("phone",19)}</a></div>${alt.length?`<div class="lp-alt">${alt.map(([t,v])=>`<span>${t}: <b>${esc(v)}</b> <button type="button" class="cpy sm" data-act="copy" data-v="${esc(v)}" aria-label="Copy ${esc(v)}" style="vertical-align:middle">${ic("copy",14)}</button></span>`).join("")}</div>`:""}`:`<div class="lp-phrow"><span class="st am">No phone number</span><button type="button" class="btn sm" data-act="lpedit" data-v="contact">Add number</button></div>`}</div>
   <div class="lp-ct"><div class="lp-chip">${ic("mail",18)}${l.email?`<a href="mailto:${esc(l.email)}">${esc(l.email)}</a>`:`<span style="color:var(--faint)">No email yet</span>`}<button type="button" class="cpy sm" data-act="lpedit" data-v="contact" aria-label="${l.email?"Edit":"Add"} email">${ic("edit",14)}</button></div>
@@ -2076,6 +2081,165 @@ document.addEventListener("click",e=>{const el=e.target.closest("[data-act]");if
   else{ui.oc=ocNew();ui.q=""}
   ui.lim=100;render()},true);
 document.addEventListener("change",e=>{const t=e.target;if(!t||!t.dataset||!t.dataset.ocs)return;e.stopPropagation();const o=ui.oc||(ui.oc=ocNew());o[t.dataset.ocs]=t.value;ui.lim=100;render()},true);
+
+/* =============== call script / pitch =============== */
+/* The one real case study the pitch leans on. Change these three lines if the example changes. */
+const PROOF={who:"JLB Roofing",kind:"roofing firm",result:"10 to 15 enquiries a week for the last 8 weeks",rank:"number one on Google for roofing in London"};
+const PNICHE={
+ "Roofer":{tab:"Roofers",trade:"roofing",jobs:"roofing jobs",search:"roofer in London",services:"repairs, new roofs, flat roofing and guttering",avg:3000,
+  fit:"When somebody's got a leak they search \"roofer near me\" and ring one of the first few. Same thing for you.",
+  lose:"Anyone searching for a roofer in your area goes to whoever does show up, and that job is gone before you even hear about it.",
+  obj:[
+   ["We're booked up for weeks.","Good place to be. But roofing swings with the weather, one wet month or one dry spell and the diary thins out. A site that brings enquiries in while you're up on the roof means you pick the better jobs instead of taking what comes. It's five minutes to look."],
+   ["It's all word of mouth.","That's the best kind. But when someone's been recommended a roofer, the first thing they do is Google the name. If nothing comes up, some of them ring the next roofer instead. The site is there so the recommendation actually lands."],
+   ["How much is it?","Depends what you want on it, so I'd rather show you the site first, then the price. You've told me a job is worth about that much to you, so we look at what it costs against one job. If it doesn't stack up you say no."],
+   ["I'm on Checkatrade / MyBuilder.","Keep them. The difference is they sell the same enquiry to three roofers and you're racing to ring first. Your own site ranks for you and the enquiry comes to your phone and nobody else's."],
+   ["I get time-wasters from the internet.","Cheap quote-hunters are a pain, fair. A proper site filters them: it shows your work, your accreditations and the areas you cover, so the people who ring already know you're not the cheapest and still want you."],
+   ["Just send me an email.","Course. But the site's already built, so it's quicker to look than read about it. I'll send it now and ring you for five minutes after you finish up. When are you off the roof?"]]},
+ "Builder":{tab:"Builders",trade:"building",jobs:"building jobs",search:"builder in London",services:"extensions, loft conversions, renovations and refurbs",avg:8000,
+  fit:"People planning an extension or a loft don't ask the pub, they search \"builder near me\" and check who looks like they can be trusted.",
+  lose:"Someone about to spend serious money searches for a builder, finds nothing on you, and rings the one who has photos and reviews up.",
+  obj:[
+   ["I've got jobs lined up for months.","Great, then you can be choosy. A site means that when the diary does open up, you're not starting from nothing. And it lets you go for the bigger jobs instead of whatever lands."],
+   ["My work comes from recommendations.","Good, that's trust you've earned. But whoever recommended you, the next person still looks you up before they let you near their house. Nothing there looks like a gap. The site backs up what your customers are saying."],
+   ["How much does it cost?","Depends what's on it. I'll show you what I've built for you first, then we'll look at the price against one decent job. You'll know straight away whether it's worth it."],
+   ["I use MyBuilder / Rated People.","They're fine for a start. You pay per lead, other builders get the same one, and you're racing on price. Your own site gets people who've chosen you before they've picked up the phone."],
+   ["People don't hire a builder off a website.","They don't hire off it, but they won't hire without checking it. Someone spending £40k wants to see finished jobs, who you are and that you're real. At the moment they find nothing, and that reads as a risk."],
+   ["Send me something and I'll look later.","Happy to. It's already built so I'd rather you saw it than read about it. Give me five minutes when you're off site today and I'll talk you through it."]]},
+ "Landscaper/Gardener":{tab:"Landscapers",trade:"landscaping",jobs:"landscaping jobs",search:"landscaper in London",services:"garden design, patios, fencing, turfing and maintenance",avg:2500,
+  fit:"People looking for a garden redone search \"landscaper near me\" and go straight to photos of finished gardens. That's what a good site does for you.",
+  lose:"Anyone searching for a landscaper looks at who's got finished gardens on show, and with nothing online they never get as far as ringing you.",
+  obj:[
+   ["We're flat out at the moment.","Spring and summer, yes. It's the winter you want to sort now. People book garden design months ahead, so a site ranking in December is what fills April for you."],
+   ["It's seasonal, winter is dead anyway.","That's exactly why. Most of your competitors go quiet in winter and so does their marketing. People still plan next year's garden in January, and the one that shows up gets the booking."],
+   ["What's it cost?","Depends what you want on it. I'll show you what I've made first, then we look at the price next to what one patio or garden design brings in. Then you decide."],
+   ["I've got Instagram and Facebook.","Good, your photos are half the work. But people searching Google don't land on Instagram, and plenty won't scroll a feed to get a price. The site pulls those photos into something that ranks and shows what you cover."],
+   ["My work is all recommendations from neighbours.","Neighbours are the best advert for a garden. But the next-door neighbour still searches your name before ringing. A site gives them what they were told they'd find."],
+   ["Send me an email.","Sure. It's easier to see than read about, so I'll send the link and ring you for five minutes when you're finished for the day. What time do you pack up?"]]},
+ "Heating Contractor":{tab:"Heating",trade:"heating and plumbing",jobs:"boiler and heating jobs",search:"boiler repair in London",services:"boiler installs, repairs, servicing and full heating systems",avg:1800,
+  fit:"Boiler packs up on a cold morning, nobody asks a mate, they search and ring whoever's top. Landlords and agents do the same when they need someone they can trust.",
+  lose:"When a boiler goes at seven in the morning, people ring the first Gas Safe engineer they find on Google, and with no site that's never you.",
+  obj:[
+   ["We're busy enough, winter especially.","Winter's easy, it's the summer gap. Boiler installs and servicing are what keep summer ticking, and people search for those months in advance. The site is for the quiet months."],
+   ["I do mostly repeat customers and landlords.","Good steady work. But a landlord or agent considering putting you on their list will check you out first, and a site makes you look like the sort of firm they want. It also gets you the next landlord."],
+   ["How much is it?","Depends what you want on it. I'll show you what's built, then we'll weigh the price against one boiler install. You'll see quickly whether it's worth it."],
+   ["I'm on the Gas Safe register and Checkatrade.","Good, that's the trust side done. But those don't rank you when someone searches \"boiler repair near me\" at 7am. Your own site sits next to that, with your Gas Safe number on it, and the call comes straight to you."],
+   ["Most of my calls are emergencies, I've got enough of those.","Emergencies are the best case for it. Nobody in an emergency checks a directory, they search and ring from the top. If you're there you get the call. If you're not, someone else gets the boiler job and the service contract that follows."],
+   ["Send it over by email.","Course. It's already made, so five minutes on the phone beats reading about it. I'll send it now and ring when you're between jobs. When's good today?"]]},
+ "Kitchen Remodeler":{tab:"Kitchens",trade:"kitchen fitting",jobs:"kitchen jobs",search:"kitchen fitter in London",services:"kitchen design, supply and fit, worktops and full refurbs",avg:12000,
+  fit:"Someone planning a new kitchen spends weeks looking at finished ones before they pick who to ring. If you're not there when they search, they've picked someone else by the time they get to quotes.",
+  lose:"People about to spend serious money on a kitchen look at finished work online first, and with nothing to look at you're out before they've called anyone.",
+  obj:[
+   ["We've got a full order book.","Brilliant. Kitchen jobs run months, so the ones you want to land are the ones you need to start chasing now. The site brings the next lot in while you're fitting this lot."],
+   ["It all comes from showroom visits and referrals.","Both good. But before anyone drives to a showroom or rings a referral, they look. A site makes sure that when they do, they see your best work and not a blank. It doesn't replace the showroom, it gets people to it."],
+   ["What does it cost?","Depends what you want on it. I'll show you what I've made first, then the price against one kitchen. A single job is worth a lot to you, so it's an easy comparison."],
+   ["I'm on Houzz and Instagram.","They look good, I'm not saying drop them. But someone Googling \"kitchen fitter near me\" doesn't land on either. The site takes your photos and puts them where those searches go, with a way to enquire."],
+   ["People want to see the kitchen in person.","Yes, and the site gets them as far as wanting to. Nobody books a visit without a look first. They scroll finished kitchens, pick two or three firms, then visit."],
+   ["I'll look at it when I get a minute.","No bother. It's already built so it'd be five minutes. I'd rather walk you through it than have you hunt for time. When are you off site today?"]]},
+ "Bathroom Remodeler":{tab:"Bathrooms",trade:"bathroom fitting",jobs:"bathroom jobs",search:"bathroom fitter in London",services:"full bathroom refits, wet rooms, tiling and plumbing",avg:7000,
+  fit:"People get three quotes for a bathroom and they Google all three firms first. The one that looks the most trustworthy gets the visit.",
+  lose:"People get quotes from a few fitters, Google each one, and cross off whoever doesn't show up. With no site you get crossed off before the quote.",
+  obj:[
+   ["We're full for the next few weeks.","Good. Bathroom jobs are quick turnaround, so the diary empties fast. The site means the next jobs are lined up before the current ones finish."],
+   ["People just go with the cheapest anyway.","Some do. But people comparing three quotes also compare three Google results. If yours looks the most solid, you get picked without being the cheapest. It's the difference between 'cheap' and 'reliable'."],
+   ["How much does it cost?","Depends what you want on it. I'll show you what I've built, then we'll compare the price to one bathroom. That's a quick sum for you."],
+   ["I get leads from Checkatrade / Facebook.","Good, keep them. Those are shared leads or whatever the algorithm gives you that week. With your own site the enquiries are yours alone and the same customer doesn't ring four other fitters."],
+   ["My jobs come from plumbers and builders I work with.","Brilliant, that's solid. But when those people recommend you, the customer still looks you up. And you're relying on them. A site gets you your own flow of people."],
+   ["Email me it.","Sure. It's already built, so I'd like to walk you through it for five minutes, it's quicker. I'll send the link now and ring you when you're done today. What time?"]]},
+ "Window Installation Service":{tab:"Windows",trade:"window installation",jobs:"window jobs",search:"window installer in London",services:"double glazing, doors, conservatories and replacement windows",avg:5000,
+  fit:"People replacing windows take weeks over it. They search, read about a few firms and get a few quotes. You need to be one of the firms they find first.",
+  lose:"People spend weeks comparing window firms online before they ring anyone, and with no site you're not even on the list.",
+  obj:[
+   ["We're busy with enquiries.","Good. This business has long lead times, so it's the enquiries from people still researching that matter. The ones who search now and book in two months. The site catches those."],
+   ["The big firms with the adverts get it all.","You won't beat them on adverts. But local searches like \"window installer near me\" are where independents win, and customers like a local firm they can trust. The site shows your FENSA registration, your work and your reviews."],
+   ["What's the price?","Depends what you want on it. I'll show you what I've built first, then we weigh it against one job. Jobs like yours are worth enough that it's easy to see."],
+   ["I'm on Checkatrade and FENSA.","Both good for trust. Neither ranks you on Google though. The site is where people land after searching, and where you put the FENSA certificate and the finished work right in front of them."],
+   ["It takes people ages to decide anyway.","It does, which is why it matters. They look at firms for weeks. If you're there each time they search, you're the name they remember when they finally ring."],
+   ["Send me something by email.","Course. It's built already, so five minutes on the phone is quicker than reading. I'll send it now and call when you're free. What time suits?"]]},
+ "Pest Control Service":{tab:"Pest control",trade:"pest control",jobs:"pest control jobs",search:"pest control in London",services:"wasps, rats, mice, bed bugs and commercial contracts",avg:150,
+  fit:"When somebody's got wasps in the loft or mice in the kitchen they search immediately and ring whoever shows up first. They don't wait around.",
+  lose:"People with a pest problem search and ring the first firm that comes up, straight away, and without a site you don't get that call.",
+  obj:[
+   ["We're run off our feet already.","That's usually summer. But the call-outs are small jobs, so to get the bigger contracts, restaurants, landlords, property managers, you need to look like a proper firm. The site does that."],
+   ["It's mostly emergency call-outs, they just ring.","They ring whoever they find. In an emergency that's Google, and top three get nearly all of it. That's the whole job of the site, to make sure that's you."],
+   ["How much is it?","Depends what you want on it. I'll show you the site, then the price. A single commercial contract or even a handful of call-outs covers it, so it's a quick sum."],
+   ["I've got BPCA membership and Facebook.","BPCA is a strong trust mark and the site shows it off properly. But Facebook doesn't catch the person searching in a panic. The site does, and puts the number at the top so they ring."],
+   ["Most of my work is commercial contracts.","Better still. Restaurants, property managers and agents check a firm out before signing, and a proper site with your accreditations is what they look for. It gets you in front of the next one."],
+   ["Send it by email.","Sure. It's already built, so quicker for me to show you than for you to read about it. I'll send the link and ring between your jobs. What time works?"]]},
+ "Swimming Pool Contractor":{tab:"Pools",trade:"pool building",jobs:"pool jobs",search:"swimming pool builder in London",services:"pool design, installation, refurbs and maintenance",avg:15000,
+  fit:"Someone thinking about a pool researches for months. They look at who's built what, and they want to see finished pools before they ring anyone.",
+  lose:"People looking at pools research for months and look at finished work online. With nothing online they never think of ringing you.",
+  obj:[
+   ["We only do a handful of jobs a year.","Then one extra enquiry matters a lot. A pool job is worth so much that landing one extra pays for the site many times over."],
+   ["It's very seasonal.","It is, which is why you want enquiries coming in during winter. People plan pools months ahead. The site ranks in the quiet months so your summer is full."],
+   ["How much is the site?","Depends what you want on it. I'll show you what I've built, then we look at the price next to one pool job. You'll know pretty quickly."],
+   ["I've got a showroom and referrals.","Good, and people who spend that much want to see you in person eventually. But first they look online for weeks. The site gets them as far as the showroom or the phone."],
+   ["People don't order a pool online.","They don't, they order after weeks of looking. A site doesn't sell the pool, it makes sure you're one of the two or three firms they ring."],
+   ["Can you send it to me?","Course. It's built already so I'd rather talk you through it for five minutes. I'll send the link now and ring you when you've got a gap. When's good?"]]},
+ "Electrician":{tab:"Electricians",trade:"electrical work",jobs:"electrical jobs",search:"electrician in London",services:"rewires, consumer units, EV chargers, lighting and testing",avg:400,
+  fit:"When a fuse board trips or someone needs an EV charger, they search \"electrician near me\" and ring from the first few. They want someone who looks qualified.",
+  lose:"People searching for an electrician want someone who looks properly qualified, and with no site there's nothing to show it.",
+  obj:[
+   ["I'm busy enough as it is.","Good. Then you can choose. A site brings in the bigger work, rewires, consumer units, EV chargers, so you're not on small call-outs all week."],
+   ["I only want bigger jobs, not socket call-outs.","That's what the site is for. You say on it exactly what you do, rewires, fuse boards, EV chargers, so the enquiries that come in are the ones you want."],
+   ["How much does it cost?","Depends what you want on it. I'll show you what I've built first, then the price against one job. Even a modest one covers it."],
+   ["I'm NICEIC registered and on Checkatrade.","Good, that's the trust side done. The site is where that goes, front and centre, in front of people searching on Google. Directories don't get you found in a search, your own site does."],
+   ["Most of my work is repeat from builders and agents.","Good steady source. But builders and agents change, and you want your own flow of customers who aren't depending on one person. A site gives you that."],
+   ["Email it over.","Sure. It's already built so a quick call is easier. I'll send it now and ring after your next job. What time?"]]},
+ "Other":{tab:"Any trade",trade:"your trade",jobs:"jobs",search:"your trade in London",services:"[what they offer]",avg:3000,
+  fit:"Customers search Google, look at a few firms and ring the ones that look right.",
+  lose:"Anyone searching for what you do finds your competitors and never gets as far as you.",
+  obj:[
+   ["We're busy.","Good. The site is for choosing better work and for the quiet spells. It brings in enquiries while you're on a job."],
+   ["It's all word of mouth.","That's the best. But whoever recommends you, the next customer still Googles you. The site makes sure they find something."],
+   ["How much is it?","Depends what you want on it. I'll show you what's built, then we weigh the price against one job."],
+   ["I've got Facebook / a directory listing.","Keep them. They don't get you found when someone searches. The site does, and the enquiry is yours alone."],
+   ["I'll think about it.","Fair. What would you want to see to know it's worth it? I'll show you in five minutes, then you decide."],
+   ["Send me an email.","Course. It's built already, so five minutes on the phone is quicker. I'll send it now and ring when you're free."]]}
+};
+PNICHE["Plumbing & Heating"]=PNICHE["Heating Contractor"];
+const PORDER=["Roofer","Builder","Landscaper/Gardener","Heating Contractor","Kitchen Remodeler","Bathroom Remodeler","Window Installation Service","Pest Control Service","Swimming Pool Contractor","Electrician","Other"];
+const pNiche=l=>{const c=l&&l.category||"";return PNICHE[c]?(c==="Plumbing & Heating"?"Heating Contractor":c):"Other"};
+function pitchSteps(N,biz,avg,n){
+  const now=new Date(),t1d=new Date(Math.ceil((now.getTime()+3600000)/1800000)*1800000),t2d=new Date(t1d.getTime()+900000);
+  const F=x=>x.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});
+  const V={biz:`<b>${esc(biz)}</b>`,jobs:N.jobs,trade:N.trade,search:N.search,services:N.services,lose:N.lose,fit:N.fit,who:PROOF.who,kind:PROOF.kind,result:PROOF.result,rank:PROOF.rank,
+    avg:`<b class="pv-avg">${gbp(avg)}</b>`,total:`<b class="pv-tot">${gbp(avg*n)}</b>`,n:`<b class="pv-n">${n}</b>`,now:F(now),t1:F(t1d),t2:F(t2d)};
+  const fill=s=>esc(s).replace(/\{(\w+)\}/g,(m,k)=>k in V?(["biz","avg","total","n"].includes(k)?V[k]:esc(String(V[k]))):m);
+  const S=[
+   ["Open",[["Hi, is that {biz}?","They say yes"],["Quick one. Can you take on {n} more {jobs} next week?","Usually \"yeah, of course\""],["Lovely to hear it."]]],
+   ["Proof",[["We've just finished working with {who}, a {kind} here in London, and we got them {result}. Is that something you could handle?","Yeah"]]],
+   ["How it works",[["We got them {rank}, and it all came down to the website we built. They didn't have one to start with. {fit}"],["And that's what's happening to you right now. I couldn't find a website for {biz}. {lose} Why is that?","Let them talk. Objections are below"]]],
+   ["Name and value",[["Sorry, who am I speaking with?"],["Tell me very roughly, how much is one customer worth to you?","They give a range"]]],
+   ["The maths",[["So {n} extra customers a month, at around {avg} each, is about {total} a month. That's what you could be missing out on without a site that ranks."],["Tweak the numbers in the box above to match what they said.","Note"]]],
+   ["The demo",[["I've had a look online and I've already built you a website, like the one for {who} but with your brand and what you actually do. You don't just do the one thing, you do {services}, right?","Yeah"],["No point it sitting on my screen. It's five minutes. I'm free in about half an hour, how does that sound?"]]],
+   ["Lock the time",[["If they're on a job: No problem, when do you finish?","They say about an hour"],["It's {now} now. Would {t1} work?","Busy? Then offer {t2}"],["What's the best email to send it to?","Take the address"],["I've got it all set up for you, so have a good look before we speak. I'm putting you in for {t1}, can I count on you for that?"]]]
+  ];
+  return S.map(([h,ls],i)=>`<section class="card pzs"><h3><span class="pzn">${i+1}</span>${esc(h)}</h3>${ls.map(([say,note])=>`<p class="pzl"><span class="who">Ash</span>${fill(say)}${note?` <em>${fill(note)}</em>`:""}</p>`).join("")}</section>`).join("");
+}
+PAGES.pitch=function(){
+  const p=ui.pitch||(ui.pitch={niche:"Roofer",lead:null,avg:null,n:7});
+  if(!PNICHE[p.niche])p.niche="Roofer";
+  const N=PNICHE[p.niche],l=p.lead?S.leads.find(x=>x.id===p.lead):null;
+  const avg=p.avg!=null?p.avg:N.avg,n=p.n||7,biz=l?l.name:"[business name]";
+  return`<div class="wrap">${head("Call script",(l?"Calling "+esc(l.name)+". ":"")+"Pick the trade, read the steps in order, and use the objections when they push back.")}
+  <div class="tabs pzt" role="group" aria-label="Trade">${PORDER.map(k=>`<button type="button" data-act="pnich" data-v="${esc(k)}" aria-pressed="${k===p.niche}">${esc(PNICHE[k].tab)}</button>`).join("")}</div>
+  <div class="card pzc"><label>Customers a month <input class="fi" type="number" min="1" max="50" value="${n}" data-pcalc="n"></label><label>Average job value (£) <input class="fi" type="number" min="1" value="${avg}" data-pcalc="avg"></label><span class="pzt2">${n} × ${gbp(avg)} = <b class="pv-tot">${gbp(avg*n)}</b> a month</span></div>
+  ${pitchSteps(N,biz,avg,n)}
+  <h2 class="pzo">When they push back</h2>
+  ${N.obj.map(([q,a])=>`<details class="card pzob"><summary>${esc(q)}</summary><p class="pzl"><span class="who">Ash</span>${esc(a)}</p></details>`).join("")}</div>`;
+};
+document.addEventListener("click",e=>{const el=e.target.closest("[data-act]");if(!el)return;const a=el.dataset.act;
+  if(a!=="pnich"&&a!=="pitchopen")return;e.stopPropagation();
+  const p=ui.pitch||(ui.pitch={niche:"Roofer",lead:null,avg:null,n:7});
+  if(a==="pnich"){p.niche=el.dataset.v;p.avg=null;render()}
+  else{const l=S.leads.find(x=>x.id===el.dataset.v);p.lead=l?l.id:null;p.niche=pNiche(l);p.avg=null;go("pitch")}},true);
+document.addEventListener("input",e=>{const t=e.target;if(!t||!t.dataset||!t.dataset.pcalc)return;e.stopPropagation();
+  const p=ui.pitch||(ui.pitch={niche:"Roofer",lead:null,avg:null,n:7}),v=Math.max(0,+t.value||0);
+  if(t.dataset.pcalc==="n")p.n=v||1;else p.avg=v;
+  const avg=p.avg!=null?p.avg:PNICHE[p.niche].avg,n=p.n||7;
+  document.querySelectorAll(".pv-avg").forEach(x=>x.textContent=gbp(avg));document.querySelectorAll(".pv-n").forEach(x=>x.textContent=n);document.querySelectorAll(".pv-tot").forEach(x=>x.textContent=gbp(avg*n));
+  const s=document.querySelector(".pzt2");if(s)s.innerHTML=`${n} × ${gbp(avg)} = <b class="pv-tot">${gbp(avg*n)}</b> a month`},true);
 
 /* =============== shared cloud (Supabase) =============== */
 const CLOUD={url:"https://qemczulkihrsmshaqabs.supabase.co",key:"sb_publishable_yw16KEGriucBHyOuvA8-GA_bwQywWvU"};
