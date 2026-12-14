@@ -1823,7 +1823,19 @@ function setProject(id){ui.tm=null;ui.f=null;ui.fp=false;ui.th=null;ui.batch="Al
 function newProjectModal(){const last=ST.pjs.length?ST.data[ST.pjs[ST.pjs.length-1].id].reps.join(", "):"Jibreel, Ash";
   modal(`<h2>Add project</h2><p class="sub" style="color:var(--muted)">A separate workspace with its own leads, sales, clients and numbers.</p><form data-form="newproject"><label class="lab" for="np1">Project name</label><input class="fi" id="np1" name="name" required placeholder="e.g. 21Clicks" autocomplete="off"><label class="lab" for="np2">Reps on this project (separate with commas)</label><input class="fi" id="np2" name="reps" required value="${esc(last)}"><label style="display:flex;gap:10px;align-items:center;margin-top:14px;color:var(--ink)"><input type="checkbox" name="sample" checked style="width:18px;height:18px;accent-color:var(--accent)"> Start with sample data (remove it in one click)</label><div class="acts"><button type="button" class="btn" data-act="mclose">Cancel</button><button class="btn pri" type="submit">Create project</button></div></form>`)}
 function confirmModal(title,text,act){modal(`<h2>${title}</h2><p style="margin:10px 0;color:var(--muted)">${text}</p><div class="acts"><button class="btn" data-act="mclose">Cancel</button><button class="btn pri" data-act="do" data-v="${act}">Confirm</button></div>`)}
-function render(){
+/* remembers filters and the open page in this browser, so a refresh puts you back where you were */
+const UIK=["page","period","tab","lt","pf","q","tf","wf","sort","batch","f","fp","oc","pitch"];
+let UIR=false,UIT=0;
+function uiLoad(){UIR=true;try{
+  const j=JSON.parse(localStorage.getItem("c21ui")||"null");if(!j||!j.pid||!j.v)return;
+  if(!S&&ST.pjs.some(x=>x.id===j.pid))setProject(j.pid);
+  if(j.pid!==ST.cur)return;
+  for(const k of UIK){if(k in j.v)ui[k]=j.v[k]}
+  if(!PAGES[ui.page]||ui.page==="lead")ui.page="overview";
+}catch(e){}}
+function uiSave(){if(!UIR)return;clearTimeout(UIT);UIT=setTimeout(()=>{try{if(!ST.cur){localStorage.removeItem("c21ui");return}const v={};for(const k of UIK)v[k]=ui[k];if(v.page==="lead")v.page="leads";localStorage.setItem("c21ui",JSON.stringify({pid:ST.cur,v}))}catch(e){}},300)}
+function render(){if(!UIR&&ST.pjs.length)uiLoad();render0();uiSave()}
+function render0(){
   closeLM();npHide();applyTheme(effTheme());
   document.body.classList.toggle("home",!S);
   if(!S){$("#main").innerHTML=homePage();return}
@@ -2431,7 +2443,7 @@ async function cloudLoad(){
   setGate("Loading your CRM…");
   let rows;try{rows=await cloudFetch("",true)}catch(e){showGate("pw",nice(e));return}
   const hadLocal=ST.pjs.length>0;
-  if(rows.some(r=>r.kind==="project"&&!r.deleted)||!hadLocal){ST.pjs=[];ST.data={};ST.cur=null;S=null}
+  if(rows.some(r=>r.kind==="project"&&!r.deleted)||!hadLocal){ST.pjs=[];ST.data={};ST.cur=null;S=null;UIR=false}
   CL.snap=new Map();CL.since="";
   cloudApply(rows);
   CL.on=true;CL.state="ok";CL.at=Date.now();
@@ -2445,7 +2457,7 @@ async function cloudLoad(){
 async function cloudOut(){
   try{await CL.sb.auth.signOut()}catch(e){}
   try{sessionStorage.removeItem("c21who")}catch(e){}
-  try{localStorage.removeItem(KEY)}catch(e){}
+  try{localStorage.removeItem(KEY);localStorage.removeItem("c21ui");UIR=false}catch(e){}
   CL.on=false;location.hash="";location.reload();
 }
 async function boot(){
