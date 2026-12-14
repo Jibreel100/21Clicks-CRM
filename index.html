@@ -625,6 +625,8 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const gbp=n=>"£"+Math.round(n).toLocaleString("en-GB");
 const DAY=864e5;
 const own=r=>ui.person==="Team"||!r.owner||r.owner===ui.person;
+/* booked meetings and presentations are team-wide, so both of you see each other's */
+const ownT=t=>own(t)||["meeting","presentation"].includes(lpKind(t));
 const dshort=t=>new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"short"});
 const tshort=t=>new Date(t).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});
 function ago(t){const m=Math.round((Date.now()-t)/6e4);if(m<1)return"just now";if(m<60)return m+"m ago";const h=Math.round(m/60);if(h<24)return h+"h ago";if(h<48)return"Yesterday";return dshort(t)}
@@ -806,7 +808,7 @@ PAGES.overview=function(){
   const wonList=sales.filter(s=>inR(s.date,R.a,R.b)).sort((a,b)=>b.date-a.date);
   const cols=STAGES.map((n,i)=>{const L=live.filter(l=>l.stage===i).sort((a,b)=>b.created-a.created);return pipeCol(n,SCOL[i],L.length,L.slice(0,3).map(leadCard).join(""))}).join("")+
     pipeCol("Won",SCOL[4],wonList.length,wonList.slice(0,3).map(wonCard).join(""),true);
-  const tasks=S.tasks.filter(own).sort((a,b)=>(a.done-b.done)||a.due-b.due),open=tasks.filter(t=>!t.done);
+  const tasks=S.tasks.filter(ownT).sort((a,b)=>(a.done-b.done)||a.due-b.due),open=tasks.filter(t=>!t.done);
   const pri=`<div class="card"><div class="top"><h2>Today's Priorities</h2><span class="cn">${open.length} task${open.length===1?"":"s"}</span></div>${tasks.slice(0,6).map(taskRow).join("")||empty("Nothing due.<br>Tasks appear here when you record a sale, log a callback or add one.",`<button class="btn sm" data-act="openTask">Add a task</button>`)}</div>`;
   const projList=act.sort((a,b)=>a.deadline-b.deadline).slice(0,5);
   const wp=`<div class="card"><div class="top"><div><h2>Website Projects</h2><p class="sub">Active builds, progress and deadlines.</p></div><button class="btn sm ghost" data-act="nav" data-v="websites">View all projects ${ic("arrow",15)}</button></div>${projList.length?projRows(projList,PROJCOLS):empty("No active websites.<br>Every sale you record creates its project automatically.",`<button class="btn pri sm" data-act="openSale">Record a website sale</button>`)}</div>`;
@@ -817,7 +819,10 @@ PAGES.overview=function(){
 function pipeCol(n,c,k,body,won){return`<div class="col ${won?"won":""}"><div class="ch"><i style="background:${c}"></i>${n}<span class="n">${k}</span></div>${body||`<div class="cn" style="padding:6px 2px">Empty</div>`}</div>`}
 function leadCard(l,mv){return`<div class="dc"><a class="lp-nm" href="#/leads/${l.id}" data-act="lead" data-v="${l.id}"><b>${esc(l.name)}</b></a><small>${esc([l.category,l.location].filter(Boolean).join(" · ")||"No details yet")}</small><div class="f"><span>${l.value?gbp(l.value):`<small>${ago(l.created)}</small>`}</span>${mv?`<span class="mv"><button class="mvb" data-act="move" data-v="${l.id}" data-d="-1" aria-label="Move back" ${l.stage===0?"disabled style='opacity:.3'":""}>${ic("left",14)}</button><button class="mvb" data-act="move" data-v="${l.id}" data-d="1" aria-label="Move forward">${ic("right",14)}</button></span>`:""}</div></div>`}
 function wonCard(s){const c=S.clients.find(x=>x.id===s.clientId)||{name:"?"};return`<div class="dc"><b>${esc(c.name)}</b><small>${esc(s.pkg)}${c.location?" · "+esc(c.location):""}</small><div class="f"><span>${gbp(s.amount)}</span><span class="${s.paid?"up":""}" title="${s.paid?"Paid":"Outstanding"}">${s.paid?ic("check",16):`<small>Unpaid</small>`}</span></div></div>`}
-function taskRow(t){return`<div class="tk ${t.done?"done":""}"><button class="cb ${t.done?"on":""}" data-act="task" data-v="${t.id}" role="checkbox" aria-checked="${t.done}" aria-label="Mark done: ${esc(t.title)}">${ic("check")}</button><span class="t">${esc(t.title)}</span><span class="w">${t.done?"Done":dueTxt(t.due)}</span></div>`}
+function taskRow(t){const ap=["meeting","presentation"].includes(lpKind(t)),s0=new Date();s0.setHours(0,0,0,0);const dd=Math.floor((t.due-s0)/DAY);
+  const when=t.done?"Done":ap?(dd<0?"Overdue · ":"")+(dd===0?"Today":dd===1?"Tomorrow":dshort(t.due))+" · "+tshort(t.due):dueTxt(t.due);
+  const who=t.owner&&ui.person!==t.owner?esc(t.owner)+" · ":"";
+  return`<div class="tk ${t.done?"done":""}"><button class="cb ${t.done?"on":""}" data-act="task" data-v="${t.id}" role="checkbox" aria-checked="${t.done}" aria-label="Mark done: ${esc(t.title)}">${ic("check")}</button><span class="t">${esc(t.title)}</span><span class="w">${who}${when}</span></div>`}
 
 function callStats(R){const calls=S.calls.filter(own),cin=calls.filter(c=>inR(c.at,R.a,R.b));
   return{cin,calls,made:cin.length,reached:cin.filter(c=>c.tech==="answered").length,na:cin.filter(c=>c.tech==="no_answer").length,
@@ -965,7 +970,7 @@ PAGES.marketing=function(){
   <p class="cn" style="margin-top:12px">Ad budget and campaign performance need your ad accounts connected. Planned, not in this preview.</p></div>`}
 
 PAGES.tasks=function(){
-  const T=S.tasks.filter(own),L=T.filter(t=>ui.tf==="all"||(ui.tf==="open"?!t.done:t.done)).sort((a,b)=>(a.done-b.done)||a.due-b.due);
+  const T=S.tasks.filter(ownT),L=T.filter(t=>ui.tf==="all"||(ui.tf==="open"?!t.done:t.done)).sort((a,b)=>(a.done-b.done)||a.due-b.due);
   const t0=new Date().setHours(0,0,0,0);
   return`<div class="wrap">${head("Tasks","Everything to do, created by you or automatically from sales and calls.")}
   ${kpiRow([["Open",T.filter(t=>!t.done).length],["Due today",T.filter(t=>!t.done&&t.due>=t0&&t.due<t0+DAY).length],["Overdue",T.filter(t=>!t.done&&t.due<t0).length],["Completed",T.filter(t=>t.done).length]])}
