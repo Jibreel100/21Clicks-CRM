@@ -503,6 +503,8 @@ div.lp-err{background:var(--rd-bg);border:1px solid var(--rd-c);color:var(--rd-f
 .pzs{margin-bottom:12px}.pzs h3{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:15px}.pzn{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px}
 .pzl{margin:0 0 9px;line-height:1.55}.pzl .who{display:inline-block;min-width:34px;margin-right:8px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent2)}.pzl em{color:var(--muted);font-size:12.5px}
 .pzo{margin:22px 0 10px;font-size:16px}.pzob{margin-bottom:8px;padding:0}.pzob summary{cursor:pointer;padding:14px 18px;font-weight:600;list-style:none}.pzob summary::-webkit-details-marker{display:none}.pzob summary::before{content:"“";color:var(--accent2);margin-right:2px}.pzob[open] summary{border-bottom:1px solid var(--line)}.pzob .pzl{padding:14px 18px 6px}
+.pzvs{padding:6px 18px}.pzv{padding:14px 0;border-bottom:1px solid var(--line)}.pzv:last-child{border:0}.pzw{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}.pzw i{font-style:normal;text-transform:none;letter-spacing:0;font-weight:500;margin-left:6px;color:var(--faint)}
+.pzr,.pzg{padding:9px 12px;border-radius:10px;line-height:1.5;margin-bottom:6px}.pzr{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35)}.pzg{background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.4)}.pzr span,.pzg span{display:inline-block;min-width:62px;margin-right:8px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}.pzr span{color:#f87171}.pzg span{color:#4ade80}
 .octile{display:inline-flex;align-items:center;gap:8px;padding:5px 6px 5px 5px;border:1px solid var(--line);border-radius:999px;background:var(--card2);color:var(--ink);cursor:pointer;font:inherit}
 .octile b{font-size:13px;color:var(--ink2);padding-right:6px}
 .octile:hover{border-color:var(--line2)}.octile[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset;background:var(--card)}
@@ -2229,6 +2231,60 @@ function pitchSteps(N,biz,avg,n){
   ];
   return S.map(([h,ls],i)=>`<section class="card pzs"><h3><span class="pzn">${i+1}</span>${esc(h)}</h3>${ls.map(([say,note])=>`<p class="pzl"><span class="who">Ash</span>${fill(say)}${note?` <em>${fill(note)}</em>`:""}</p>`).join("")}</section>`).join("");
 }
+
+/* "Say this, not that" rows, adapted from the objection-handling video. Never-lines are the same for every trade; the always-lines are per trade. */
+const PNV_WHEN=["They ask the price","They say they're too busy","They already have someone doing their marketing","Opening the call","You've caught them mid-job","Asking for the demo","They need to check with someone","Locking in the booking","They say \"just send me an email\"","They say they'll sort it themselves"];
+const PNV_NEVER=["The price is £2,000.","So you're fully booked out.","Oh, you already have a marketing company.","Hi, this is Ash from 21 Clicks.","You seem busy, is now a bad time?","Do you want to jump on a call?","Just check with your partner and get back to me.","I'll send you a confirmation email.","Sure, I'll send you an email. Bye.","Fine, you go and figure it out yourself."];
+const PNV={
+ "Roofer":{j:"roof job",on:"on the roof",t1:"Monday 3:45",t2:"Tuesday 12:00",p:"your business partner",imp:"more roofing enquiries, or better-quality ones?",wk:"after you finish on a weekday, or Saturday morning?",
+  price:"It depends where you're at. You've got no site now, so it comes down to the areas and which roofing work you want it bringing in. Is it mostly repairs, or full re-roofs?",
+  diy:"Fair enough. The catch is you're up on roofs all day, so it'd be your evenings, and it's weeks of work to get it ranking. Mine's already built. Five minutes shows you what you'd be spending those weeks on."},
+ "Builder":{j:"build",on:"on site",t1:"Monday 4:30",t2:"Tuesday 12:30",p:"your business partner",imp:"more enquiries, or bigger jobs?",wk:"after you're off site on a weekday, or Saturday?",
+  price:"Depends where you're at. With no site it comes down to which work you want to land, extensions, lofts or full renovations. What's the bigger money for you?",
+  diy:"Fair enough. Thing is, you're on site all day, and getting a site to rank takes weeks of evenings that could go on quoting. Mine's already built, so five minutes shows you what you'd be putting together."},
+ "Landscaper/Gardener":{j:"garden",on:"in a garden",t1:"Monday 4:00",t2:"Tuesday 12:00",p:"whoever you run it with",imp:"more design jobs, or fewer quiet months?",wk:"a weekday evening, or the weekend?",
+  price:"Depends where you're at. It comes down to what you want it bringing in, design jobs, patios or regular maintenance. Which is the work you want more of?",
+  diy:"Fair enough. But you're outside all day, and getting a site ranking takes weeks of evenings. Mine's already built and has room for your before and after photos. Five minutes shows you."},
+ "Heating Contractor":{j:"heating job",on:"on a job",t1:"Monday 3:00",t2:"Tuesday 11:00",p:"your business partner",imp:"more installs, or more emergency calls?",wk:"a weekday between jobs, or the weekend?",
+  price:"Depends where you're at. It comes down to the areas you cover and whether you want installs, repairs or servicing leading. What do you want more of?",
+  diy:"Fair enough. But you're out on call-outs all day and a site needs weeks of work to rank. Mine's already built, so five minutes shows you what you'd be putting together."},
+ "Kitchen Remodeler":{j:"kitchen",on:"on a fit",t1:"Monday 4:00",t2:"Tuesday 12:00",p:"your business partner",imp:"more enquiries, or better-quality ones?",wk:"a weekday after you finish, or the weekend?",
+  price:"Depends where you're at. It comes down to how much of the work you want it bringing in, full kitchens or smaller refits. What's the job you want more of?",
+  diy:"Fair enough. But you're fitting all day, and a site that ranks takes weeks to build and photograph properly. Mine's already built around your work, so five minutes shows you."},
+ "Bathroom Remodeler":{j:"bathroom",on:"on a fit",t1:"Monday 4:00",t2:"Tuesday 12:00",p:"your business partner",imp:"more enquiries, or better-quality ones?",wk:"a weekday after you finish, or the weekend?",
+  price:"Depends where you're at. It comes down to what you want it bringing in, full refits, wet rooms or smaller jobs. Which do you want more of?",
+  diy:"Fair enough. But you're fitting all day, and getting a site to rank takes weeks. Mine's already built, so five minutes shows you what you'd otherwise be putting together."},
+ "Window Installation Service":{j:"window job",on:"on an install",t1:"Monday 3:30",t2:"Tuesday 12:00",p:"the other director",imp:"more enquiries, or ones you actually close?",wk:"a weekday after the fitters are done, or the weekend?",
+  price:"Depends where you're at. It comes down to the areas you cover and what you want it selling, windows, doors or conservatories. Which is the main money for you?",
+  diy:"Fair enough. But you're running installs all day, and a site that ranks against the big firms takes weeks of work. Mine's already built, so five minutes shows you."},
+ "Pest Control Service":{j:"call-out",on:"between call-outs",t1:"Monday 2:00",t2:"Tuesday 10:30",p:"whoever you run it with",imp:"more call-outs, or more contracts?",wk:"a weekday between call-outs, or the weekend?",
+  price:"Depends where you're at. It comes down to whether you want the one-off call-outs, the commercial contracts, or both. Which do you want more of?",
+  diy:"Fair enough. But you're out on call-outs all day, and getting a site to come up for \"pest control near me\" takes weeks. Mine's already built, so five minutes shows you."},
+ "Swimming Pool Contractor":{j:"pool",on:"on a job",t1:"Monday 4:00",t2:"Tuesday 12:00",p:"your business partner",imp:"more enquiries, or more serious buyers?",wk:"a weekday after you finish, or the weekend?",
+  price:"Depends where you're at. It comes down to whether you want new builds, refurbs or maintenance coming in. Which is the one you want more of?",
+  diy:"Fair enough. But you're on site all day, and a site that shows pool work properly takes weeks to put together. Mine's already built, so five minutes shows you."},
+ "Electrician":{j:"electrical job",on:"on a job",t1:"Monday 4:00",t2:"Tuesday 12:00",p:"your business partner",imp:"more enquiries, or the bigger jobs?",wk:"a weekday after you finish, or the weekend?",
+  price:"Depends where you're at. It comes down to the work you want it bringing in, rewires, consumer units, EV chargers. What do you want more of?",
+  diy:"Fair enough. But you're on jobs all day and a site takes weeks of evenings to get ranking. Mine's already built, so five minutes shows you what you'd be putting together."},
+ "Other":{j:"job",on:"on a job",t1:"Monday 3:00",t2:"Tuesday 11:00",p:"whoever else decides",imp:"more enquiries, or better ones?",wk:"a weekday or the weekend?",
+  price:"Depends where you're at. What's the work you want more of, and what area do you cover?",
+  diy:"Fair enough. But you're on jobs all day, and a site that ranks takes weeks. Mine's already built, so five minutes shows you."}
+};
+function pitchNever(k,N){
+  const v=PNV[k];if(!v)return"";
+  const A=[
+   v.price,
+   `So you'd be unable to handle another ${v.j} right now? Not even one more a month?`,
+   `Good, that's useful. If they could improve on one thing, what would it be: ${v.imp} And are you coming up when someone searches "${N.search}"?`,
+   `Could your team handle 2 more ${N.jobs} next week?`,
+   `No problem, I can tell you're ${v.on}. Let's get you booked in for when you're off it.`,
+   `${v.t1} or ${v.t2}, which suits you better?`,
+   `I'll book you in for Wednesday, and if ${v.p} wants to see it, put them on the call too.`,
+   `You're ${v.on}, you won't see an email. I'll text you the time, just reply yes to confirm.`,
+   `Course. Is it easier ${v.wk} Five minutes and I'll show you what I've built.`,
+   v.diy];
+  return PNV_WHEN.map((w,i)=>`<div class="pzv"><div class="pzw">${esc(w)}${i===9?' <i>our wording, not in the video</i>':""}</div><div class="pzr"><span>Not this</span>${esc(PNV_NEVER[i])}</div><div class="pzg"><span>Say this</span>${esc(A[i])}</div></div>`).join("");
+}
 PAGES.pitch=function(){
   const p=ui.pitch||(ui.pitch={niche:"Roofer",lead:null,avg:null,n:7});
   if(!PNICHE[p.niche])p.niche="Roofer";
@@ -2238,6 +2294,8 @@ PAGES.pitch=function(){
   <div class="tabs pzt" role="group" aria-label="Trade">${PORDER.map(k=>`<button type="button" data-act="pnich" data-v="${esc(k)}" aria-pressed="${k===p.niche}">${esc(PNICHE[k].tab)}</button>`).join("")}</div>
   <div class="card pzc"><label>Customers a month <input class="fi" type="number" min="1" max="50" value="${n}" data-pcalc="n"></label><label>Average job value (£) <input class="fi" type="number" min="1" value="${avg}" data-pcalc="avg"></label><span class="pzt2">${n} × ${gbp(avg)} = <b class="pv-tot">${gbp(avg*n)}</b> a month</span></div>
   ${pitchSteps(N,biz,avg,n)}
+  <h2 class="pzo">Say this, not that</h2>
+  <div class="card pzvs">${pitchNever(p.niche,N)}</div>
   <h2 class="pzo">When they push back</h2>
   ${N.obj.map(([q,a])=>`<details class="card pzob"><summary>${esc(q)}</summary><p class="pzl"><span class="who">Ash</span>${esc(a)}</p></details>`).join("")}</div>`;
 };
